@@ -1,0 +1,404 @@
+{% extends "base.html" %}
+
+{% block title %}Client Analysis - MIMI{% endblock %}
+
+{% block content %}
+<div class="analysis-container">
+    <div class="analysis-header">
+        <h1><i class="fas fa-users"></i> Client Analysis Dashboard</h1>
+        <p>Upload and analyze your client data to gain valuable insights</p>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                        <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-triangle' }}"></i>
+                        {{ message }}
+                        <button class="close-alert" onclick="this.parentElement.style.display='none'">×</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Upload Section -->
+    <div class="upload-section">
+        <div class="upload-card">
+            <h2><i class="fas fa-upload"></i> Upload Excel File</h2>
+            <p>Upload your client data file (Excel or CSV format) for analysis</p>
+            
+            <form action="{{ url_for('upload_excel') }}" method="post" enctype="multipart/form-data" class="upload-form">
+                <div class="file-input-wrapper">
+                    <input type="file" id="file" name="file" accept=".xlsx,.xls,.csv" required>
+                    <label for="file" class="file-input-label">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Choose File</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-chart-line"></i>
+                    Analyze Data
+                </button>
+            </form>
+            
+            <div class="divider">
+                <span>OR</span>
+            </div>
+            
+            <a href="{{ url_for('analyze_default') }}" class="btn btn-secondary">
+                <i class="fas fa-database"></i>
+                Analyze Default CLIENT.xlsx
+            </a>
+        </div>
+    </div>
+
+    {% if data_uploaded %}
+    <!-- KPI Cards -->
+    <div class="kpi-section">
+        <h2><i class="fas fa-chart-line"></i> Key Performance Indicators</h2>
+        <div class="kpi-grid">
+            <div class="kpi-card primary">
+                <div class="kpi-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>{{ "{:,}".format(insights.unique_customers) if insights.unique_customers else "N/A" }}</h3>
+                    <p>Unique Customers</p>
+                    <div class="kpi-trend">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Active</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-card accent">
+                <div class="kpi-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>{{ shape[1] }}</h3>
+                    <p>Data Columns</p>
+                    <div class="kpi-trend">
+                        <i class="fas fa-columns"></i>
+                        <span>Fields</span>
+                    </div>
+                </div>
+            </div>
+            {% if default_analysis %}
+            <div class="kpi-card info">
+                <div class="kpi-icon">
+                    <i class="fas fa-file-excel"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>CLIENT.xlsx</h3>
+                    <p>Source File</p>
+                    <div class="kpi-trend">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Default</span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Key Insights -->
+    {% if insights %}
+    <div class="insights-section">
+        <h2><i class="fas fa-lightbulb"></i> Key Insights</h2>
+        <div class="insights-grid">
+            {% if insights.top_cities %}
+            <div class="insight-card">
+                <h3><i class="fas fa-city"></i> Top Cities</h3>
+                <div class="insight-list">
+                    {% for city, count in insights.top_cities.items() %}
+                    <div class="insight-item">
+                        <span class="insight-label">{{ city }}</span>
+                        <span class="insight-value">{{ count }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+
+
+            {% if insights.client_types %}
+            <div class="insight-card">
+                <h3><i class="fas fa-users"></i> Client Types</h3>
+                <div class="insight-list">
+                    {% for type, count in insights.client_types.items() %}
+                    <div class="insight-item">
+                        <span class="insight-label">{{ type }}</span>
+                        <span class="insight-value">{{ count }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if insights.activities %}
+            <div class="insight-card">
+                <h3><i class="fas fa-briefcase"></i> Activity Sectors</h3>
+                <div class="insight-list">
+                    {% for activity, count in insights.activities.items() %}
+                    <div class="insight-item">
+                        <span class="insight-label">{{ activity }}</span>
+                        <span class="insight-value">{{ count }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Interactive Visualizations -->
+    {% if charts %}
+    <div class="visualizations-section">
+        <h2><i class="fas fa-chart-bar"></i> Interactive Data Visualizations</h2>
+        <div class="charts-grid">
+            {% if charts.cities_chart %}
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-city"></i> Cities Analysis</h3>
+                    <p>Distribution of clients across different cities</p>
+                </div>
+                <canvas id="cities-chart"></canvas>
+            </div>
+            {% endif %}
+
+            {% if charts.agencies_chart %}
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-building"></i> Agencies Performance</h3>
+                    <p>Top performing agencies by client volume</p>
+                </div>
+                <canvas id="agencies-chart"></canvas>
+            </div>
+            {% endif %}
+
+            {% if charts.client_types_chart %}
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-user-tag"></i> Client Categories</h3>
+                    <p>Breakdown of different client types</p>
+                </div>
+                <canvas id="client-types-chart"></canvas>
+            </div>
+            {% endif %}
+
+            {% if charts.activities_chart %}
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-briefcase"></i> Business Sectors</h3>
+                    <p>Activity sectors distribution analysis</p>
+                </div>
+                <canvas id="activities-chart"></canvas>
+            </div>
+            {% endif %}
+
+            {% if charts.status_chart %}
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-tasks"></i> Client Status</h3>
+                    <p>Distribution of client status categories</p>
+                </div>
+                <canvas id="status-chart"></canvas>
+            </div>
+            {% endif %}
+
+
+        </div>
+    </div>
+    {% endif %}
+    {% endif %}
+</div>
+
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+{% if charts %}
+<script>
+    // Chart.js configuration and initialization
+    Chart.register(ChartDataLabels);
+
+    // Global chart defaults
+    Chart.defaults.font.family = 'Inter, sans-serif';
+    Chart.defaults.color = '#666666';
+    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(44, 44, 44, 0.9)';
+    Chart.defaults.plugins.tooltip.titleColor = '#FFFFFF';
+    Chart.defaults.plugins.tooltip.bodyColor = '#FFFFFF';
+    Chart.defaults.plugins.tooltip.cornerRadius = 8;
+    Chart.defaults.plugins.tooltip.padding = 12;
+
+    // Store chart instances for cleanup
+    const chartInstances = {};
+
+    // Function to create charts with enhanced interactivity
+    function createChart(canvasId, config) {
+        const ctx = document.getElementById(canvasId);
+        if (ctx) {
+            // Destroy existing chart if it exists
+            if (chartInstances[canvasId]) {
+                chartInstances[canvasId].destroy();
+            }
+
+            // Add click event handler for drill-down functionality
+            config.options.onClick = function(event, elements) {
+                if (elements.length > 0) {
+                    const element = elements[0];
+                    const datasetIndex = element.datasetIndex;
+                    const index = element.index;
+                    const label = this.data.labels[index];
+                    const value = this.data.datasets[datasetIndex].data[index];
+
+                    // Show detailed information in a tooltip-like manner
+                    showDetailModal(label, value, canvasId);
+                }
+            };
+
+            // Add hover effects
+            config.options.onHover = function(event, elements) {
+                event.native.target.style.cursor = elements.length > 0 ? 'pointer' : 'default';
+            };
+
+            chartInstances[canvasId] = new Chart(ctx, config);
+        }
+    }
+
+    // Function to show detailed information
+    function showDetailModal(label, value, chartType) {
+        // Create a simple modal or alert for now
+        const message = `${label}: ${typeof value === 'number' ? value.toLocaleString() : value} clients`;
+
+        // You can enhance this with a proper modal later
+        const existingModal = document.querySelector('.detail-modal');
+        if (existingModal) {
+            existingModal.remove();
+        }
+
+        const modal = document.createElement('div');
+        modal.className = 'detail-modal';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <h4><i class="fas fa-info-circle"></i> Detailed Information</h4>
+                <p>${message}</p>
+                <button onclick="this.parentElement.parentElement.remove()" class="btn btn-primary">Close</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        // Auto-remove after 3 seconds
+        setTimeout(() => {
+            if (modal.parentElement) {
+                modal.remove();
+            }
+        }, 3000);
+    }
+
+    // Initialize all charts
+    {% if charts.cities_chart %}
+    createChart('cities-chart', {{ charts.cities_chart|tojson }});
+    {% endif %}
+
+    {% if charts.agencies_chart %}
+    createChart('agencies-chart', {{ charts.agencies_chart|tojson }});
+    {% endif %}
+
+    {% if charts.client_types_chart %}
+    createChart('client-types-chart', {{ charts.client_types_chart|tojson }});
+    {% endif %}
+
+    {% if charts.activities_chart %}
+    createChart('activities-chart', {{ charts.activities_chart|tojson }});
+    {% endif %}
+
+    {% if charts.status_chart %}
+    createChart('status-chart', {{ charts.status_chart|tojson }});
+    {% endif %}
+
+
+
+    // Handle window resize for responsive charts
+    window.addEventListener('resize', function() {
+        Object.values(chartInstances).forEach(chart => {
+            if (chart) {
+                chart.resize();
+            }
+        });
+    });
+
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', function() {
+        Object.values(chartInstances).forEach(chart => {
+            if (chart) {
+                chart.destroy();
+            }
+        });
+    });
+</script>
+{% endif %}
+
+<script>
+    // File input enhancement with drag and drop
+    const fileInput = document.getElementById('file');
+    const fileLabel = document.querySelector('.file-input-label');
+    const labelSpan = document.querySelector('.file-input-label span');
+
+    // File selection change
+    fileInput.addEventListener('change', function(e) {
+        if (e.target.files.length > 0) {
+            labelSpan.textContent = e.target.files[0].name;
+            fileLabel.classList.add('file-selected');
+        } else {
+            labelSpan.textContent = 'Choose File';
+            fileLabel.classList.remove('file-selected');
+        }
+    });
+
+    // Drag and drop functionality
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        fileLabel.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+        fileLabel.addEventListener(eventName, highlight, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        fileLabel.addEventListener(eventName, unhighlight, false);
+    });
+
+    function highlight(e) {
+        fileLabel.classList.add('drag-over');
+    }
+
+    function unhighlight(e) {
+        fileLabel.classList.remove('drag-over');
+    }
+
+    fileLabel.addEventListener('drop', handleDrop, false);
+
+    function handleDrop(e) {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+
+        if (files.length > 0) {
+            fileInput.files = files;
+            labelSpan.textContent = files[0].name;
+            fileLabel.classList.add('file-selected');
+        }
+    }
+</script>
+{% endblock %}
