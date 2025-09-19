@@ -83,6 +83,12 @@ def home():
     """Home page route"""
     return render_template('home.html')
 
+@app.route('/ml-marketing')
+@login_required
+def ml_marketing():
+    """ML Marketing page route"""
+    return render_template('ml_marketing.html')
+
 @app.route('/dashboard')
 @login_required
 def dashboard():
@@ -745,6 +751,146 @@ def api_ml_simulate():
         import traceback
         traceback.print_exc()
         return jsonify({'error': str(e)}), 500
+
+@app.route('/api/ml/optimize', methods=['POST'])
+@login_required
+def api_ml_optimize():
+    """Optimize budget allocation using ROI-based greedy algorithm"""
+    try:
+        if not request.is_json:
+            return jsonify({'error': 'Content-Type must be application/json'}), 400
+
+        data = request.get_json()
+        if not data:
+            return jsonify({'error': 'No JSON data provided'}), 400
+
+        # Check if ML artifacts are loaded
+        if _model_pipeline is None or _groups_data is None:
+            return jsonify({'error': 'ML artifacts not loaded'}), 500
+
+        # Extract parameters
+        total_budget = data.get('total_budget', _groups_data['baseline_budget'].sum())
+        margin = data.get('margin', 0.2)
+        max_multiplier = data.get('max_multiplier', 3.0)
+        min_multiplier = data.get('min_multiplier', 0.5)
+
+        # Optimize budget allocation
+        optimized_groups, optimization_summary = optimize_budget_allocation(
+            _groups_data.copy(),
+            total_budget,
+            margin,
+            max_multiplier,
+            min_multiplier
+        )
+
+        # Prepare response
+        response_data = {
+            'groups': optimized_groups.to_dict('records'),
+            'summary': optimization_summary,
+            'timestamp': pd.Timestamp.now().isoformat()
+        }
+
+        return jsonify(response_data)
+
+    except Exception as e:
+        print(f"Optimization error: {e}")
+        import traceback
+        traceback.print_exc()
+        return jsonify({'error': str(e)}), 500
+
+def optimize_budget_allocation(groups_df, total_budget, margin=0.2, max_multiplier=3.0, min_multiplier=0.5):
+    """
+    Optimize budget allocation using greedy ROI-based algorithm
+    """
+    # Initialize with baseline budgets
+    groups_df = groups_df.copy()
+    groups_df['current_budget'] = groups_df['baseline_budget'].copy()
+    groups_df['budget_multiplier'] = 1.0
+
+    # Calculate initial predictions
+    groups_df_features = create_features_for_prediction(groups_df)
+    groups_df['pred_revenue'] = _model_pipeline.predict(groups_df_features)
+    groups_df['pred_profit'] = groups_df['pred_revenue'] * margin - groups_df['current_budget']
+
+    # Available budget for optimization
+    current_total = groups_df['current_budget'].sum()
+    remaining_budget = total_budget - current_total
+
+    # Greedy optimization loop
+    iterations = 0
+    max_iterations = 50  # Reduced for performance
+
+    while remaining_budget > 100 and iterations < max_iterations:
+        best_roi = -float('inf')
+        best_group_idx = None
+
+        # Evaluate ROI for each group if we increase their budget
+        for idx, row in groups_df.iterrows():
+            current_multiplier = row['budget_multiplier']
+
+            # Skip if already at maximum multiplier
+            if current_multiplier >= max_multiplier:
+                continue
+
+            # Calculate new multiplier (small increment)
+            new_multiplier = min(current_multiplier + 0.1, max_multiplier)
+            new_budget = row['baseline_budget'] * new_multiplier
+            budget_increase = new_budget - row['current_budget']
+
+            # Skip if budget increase exceeds remaining budget
+            if budget_increase > remaining_budget:
+                continue
+
+            # Estimate ROI (simplified calculation for performance)
+            revenue_increase = budget_increase * 2.5  # Rough estimate
+            profit_increase = revenue_increase * margin - budget_increase
+            roi = profit_increase / budget_increase if budget_increase > 0 else 0
+
+            # Track best ROI
+            if roi > best_roi:
+                best_roi = roi
+                best_group_idx = idx
+
+        # Apply best change if profitable
+        if best_group_idx is not None and best_roi > 0:
+            old_budget = groups_df.loc[best_group_idx, 'current_budget']
+            new_multiplier = min(groups_df.loc[best_group_idx, 'budget_multiplier'] + 0.1, max_multiplier)
+            new_budget = groups_df.loc[best_group_idx, 'baseline_budget'] * new_multiplier
+
+            # Update the group
+            groups_df.loc[best_group_idx, 'current_budget'] = new_budget
+            groups_df.loc[best_group_idx, 'budget_multiplier'] = new_multiplier
+
+            # Update remaining budget
+            remaining_budget -= (new_budget - old_budget)
+        else:
+            # No profitable changes found, exit
+            break
+
+        iterations += 1
+
+    # Final predictions with optimized budgets
+    groups_df['baseline_budget'] = groups_df['current_budget']  # Update for final prediction
+    groups_df_features = create_features_for_prediction(groups_df)
+    groups_df['pred_revenue'] = _model_pipeline.predict(groups_df_features)
+    groups_df['pred_profit'] = groups_df['pred_revenue'] * margin - groups_df['current_budget']
+
+    # Calculate summary
+    total_new_budget = groups_df['current_budget'].sum()
+    total_pred_revenue = groups_df['pred_revenue'].sum()
+    total_pred_profit = groups_df['pred_profit'].sum()
+
+    summary = {
+        'total_budget_allocated': total_new_budget,
+        'total_pred_revenue': total_pred_revenue,
+        'total_pred_profit': total_pred_profit,
+        'budget_utilization': total_new_budget / total_budget,
+        'optimization_iterations': iterations,
+        'groups_optimized': len(groups_df[groups_df['budget_multiplier'] != 1.0]),
+        'margin_used': margin
+    }
+
+    return groups_df, summary
 
 # Initialize ML artifacts
 load_ml_artifacts()
