@@ -1,0 +1,54 @@
+{
+  "model_type": "RandomForestRegressor",
+  "training_date": "2025-09-19T17:46:55.432054",
+  "training_samples": 837,
+  "test_samples": 210,
+  "features": [
+    "city",
+    "agency",
+    "sector",
+    "client_size_category",
+    "revenue_category",
+    "client_count",
+    "baseline_budget",
+    "avg_revenue",
+    "std_revenue",
+    "total_amount_1",
+    "total_amount_2",
+    "revenue_per_client",
+    "budget_efficiency"
+  ],
+  "categorical_features": [
+    "city",
+    "agency",
+    "sector",
+    "client_size_category",
+    "revenue_category"
+  ],
+  "numerical_features": [
+    "client_count",
+    "baseline_budget",
+    "avg_revenue",
+    "std_revenue",
+    "total_amount_1",
+    "total_amount_2",
+    "revenue_per_client",
+    "budget_efficiency"
+  ],
+  "target": "total_revenue",
+  "metrics": {
+    "train_r2": 0.9290018892271505,
+    "test_r2": 0.984512619116308,
+    "train_rmse": 7334.492295691038,
+    "test_rmse": 3325.2752437737886,
+    "train_mae": 425.71398952793123,
+    "test_mae": 411.0718673548811
+  },
+  "hyperparameters": {
+    "n_estimators": 100,
+    "max_depth": 10,
+    "min_samples_split": 5,
+    "min_samples_leaf": 2,
+    "random_state": 42
+  }
+}

@@ -1,1 +1,59 @@
-[]
+[
+  {
+    "task_id": "T1-setup",
+    "status": "completed",
+    "artifacts": [
+      "requirements.txt",
+      "results.json",
+      "data/",
+      "models/",
+      "scripts/",
+      "tests/",
+      "notebooks/",
+      "app/api/"
+    ],
+    "notes": "Created repo skeleton with required directories and updated requirements.txt with ML packages. Git branch feat/marketing-ml-page created."
+  },
+  {
+    "task_id": "T2-column-map-and-cleaning",
+    "status": "completed",
+    "artifacts": [
+      "data/column_map.csv",
+      "scripts/clean_clients.py",
+      "data/clients_clean.csv"
+    ],
+    "notes": "Created column mapping and cleaning script. Successfully cleaned 54,162 client records with normalized city/agency/sector fields and numeric coercion."
+  },
+  {
+    "task_id": "T3-aggregation-and-baseline-budgets",
+    "status": "completed",
+    "artifacts": [
+      "scripts/aggregate_groups.py",
+      "data/groups_agg_baseline.csv"
+    ],
+    "notes": "Created 1,047 aggregated groups from 16,753 valid client records. Computed baseline budgets using 10% revenue + fixed cost per client formula. Total baseline budget: 1,656,318.57."
+  },
+  {
+    "task_id": "T4-train-model-pipeline",
+    "status": "completed",
+    "artifacts": [
+      "scripts/train_model.py",
+      "models/preprocessor.joblib",
+      "models/revenue_model.joblib",
+      "models/full_pipeline.joblib",
+      "models/model_metadata.json",
+      "models/feature_importances.csv"
+    ],
+    "notes": "Trained RandomForest model with excellent performance: Test R²=0.9845, RMSE=3325.28. Model uses 13 features with baseline_budget and client_count as most important predictors."
+  },
+  {
+    "task_id": "T5-flask-ml-api",
+    "status": "completed",
+    "artifacts": [
+      "app/api/ml.py",
+      "PFE MIMI/app.py (updated)",
+      "test_ml_api.py"
+    ],
+    "notes": "Implemented Flask ML API with GET /api/ml/groups and POST /api/ml/simulate endpoints. Successfully tested with 1,047 groups and budget adjustment simulations. API returns group-level predictions and summary statistics."
+  }
+]

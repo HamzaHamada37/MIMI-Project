@@ -1,0 +1,23 @@
+raw_column,clean_column,data_type,description
+1,client_id,int,Client unique identifier
+PASSAGER,client_type,str,Client type (PASSAGER/ADMINISTRATEUR GL)
+Unnamed,unknown_1,int,Unknown numeric field
+EL MANAR 2,location_1,str,Location field 1
+UIB,bank,str,Bank name
+EL MENZAH VI,amount_1,float,Amount field 1
+Activités des auxiliaires médicaux,activity_desc,str,Activity description
+Sante et action sociale,sector_desc,str,Sector description
+Créance difficile,debt_status,str,Debt status
+NN85141,account_number,float,Account number
+10/11/1992,date_field,str,Date field
+FAKHRI,client_name,str,Client name
+GRAND TUNIS,region,str,Region
+SIEGE,agency,str,Agency/Branch
+KHROUF MOHAMED,contact_person,str,Contact person
+1_2,category,float,Category field
+110,amount_2,float,Amount field 2
+NN85141_2,revenue,float,Revenue amount
+MEDICAL,sector,str,Business sector
+CONTENTIEUX,status,str,Account status
+TUNIS,city,str,City
+Unnamed_2,unknown_2,str,Unknown field 2
