@@ -1,0 +1,26 @@
+[
+  {
+    "city": "Casablanca",
+    "sector": "Technology",
+    "bank": "BMCE",
+    "campaign_type": "Email",
+    "budget_allocated": 1000,
+    "client_count": 100
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Telecommunications",
+    "bank": "CFG Bank",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 100000,
+    "client_count": 10000
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Agriculture",
+    "bank": "BMCE",
+    "campaign_type": "TV",
+    "budget_allocated": 50000,
+    "client_count": 500
+  }
+]

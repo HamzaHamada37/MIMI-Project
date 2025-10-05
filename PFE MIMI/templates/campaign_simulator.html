@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+
+{% block title %}Campaign Propensity & Simulator - MIMI{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-header-content">
+            <div class="page-title">
+                <i class="fas fa-bullseye"></i>
+                <h1>Campaign Propensity & Simulator</h1>
+                <div class="page-actions">
+                    <button type="button" class="btn btn-outline-primary btn-sm" id="refreshDataBtn"
+                            title="Refresh propensity data" aria-label="Refresh data">
+                        <i class="fas fa-sync-alt"></i>
+                        <span class="btn-text">Refresh</span>
+                    </button>
+                    
+                    <button type="button" class="btn btn-outline-info btn-sm" id="exportResultsBtn"
+                            title="Export simulation results" aria-label="Export results">
+                        <i class="fas fa-download"></i>
+                        <span class="btn-text">Export</span>
+                    </button>
+                    
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="helpBtn"
+                            title="Help and documentation" aria-label="Show help">
+                        <i class="fas fa-question-circle"></i>
+                        <span class="btn-text">Help</span>
+                    </button>
+                </div>
+            </div>
+            <div class="page-subtitle">
+                <p>Analyze client response propensity and simulate campaign outcomes with AI-powered predictions</p>
+                <div class="page-breadcrumb" aria-label="Breadcrumb navigation">
+                    <span class="breadcrumb-item">Dashboard</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="breadcrumb-item active">Campaign Simulator</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Main Content Grid -->
+    <div class="content-grid">
+        <!-- Left Panel: Controls and Filters -->
+        <div class="control-panel">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h3><i class="fas fa-sliders-h"></i> Campaign Configuration</h3>
+                </div>
+                <div class="panel-content">
+                    <form id="campaignForm">
+                        <!-- Campaign Channel -->
+                        <div class="form-group">
+                            <label for="campaignChannel" class="form-label">
+                                <i class="fas fa-broadcast-tower"></i> Campaign Channel
+                            </label>
+                            <select class="form-select" id="campaignChannel" name="campaign_channel" required>
+                                <option value="">Select Channel</option>
+                                <option value="digital_search">Digital Search</option>
+                                <option value="social">Social Media</option>
+                                <option value="email">Email Marketing</option>
+                                <option value="branch_promo">Branch Promotion</option>
+                                <option value="events">Events & Sponsorship</option>
+                            </select>
+                        </div>
+
+                        <!-- Campaign Budget -->
+                        <div class="form-group">
+                            <label for="campaignBudget" class="form-label">
+                                <i class="fas fa-money-bill-wave"></i> Campaign Budget (TND)
+                            </label>
+                            <div class="input-group">
+                                <input type="range" class="form-range" id="budgetSlider" 
+                                       min="1000" max="100000" step="1000" value="10000">
+                                <input type="number" class="form-control" id="campaignBudget" 
+                                       name="campaign_budget" min="1000" max="100000" value="10000" required>
+                            </div>
+                            <div class="form-text">
+                                <span id="budgetDisplay">10,000 TND</span>
+                            </div>
+                        </div>
+
+                        <!-- Targeting Filters -->
+                        <div class="form-section">
+                            <h4><i class="fas fa-crosshairs"></i> Target Audience</h4>
+                            
+                            <div class="form-group">
+                                <label for="targetCity" class="form-label">City</label>
+                                <select class="form-select" id="targetCity" name="target_city">
+                                    <option value="">All Cities</option>
+                                    <option value="TUNIS">Tunis</option>
+                                    <option value="SFAX">Sfax</option>
+                                    <option value="SOUSSE">Sousse</option>
+                                    <option value="ARIANA">Ariana</option>
+                                    <option value="BEN AROUS">Ben Arous</option>
+                                    <option value="NABEUL">Nabeul</option>
+                                    <option value="BIZERTE">Bizerte</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="targetSector" class="form-label">Sector</label>
+                                <select class="form-select" id="targetSector" name="target_sector">
+                                    <option value="">All Sectors</option>
+                                    <option value="SERVICES">Services</option>
+                                    <option value="COMMERCE">Commerce</option>
+                                    <option value="INDUSTRIE">Industry</option>
+                                    <option value="TRANSPORT">Transport</option>
+                                    <option value="MEDICAL">Medical</option>
+                                    <option value="EDUCATION">Education</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="targetAgeGroup" class="form-label">Age Group</label>
+                                <select class="form-select" id="targetAgeGroup" name="target_age_group">
+                                    <option value="">All Ages</option>
+                                    <option value="18-30">18-30 years</option>
+                                    <option value="31-45">31-45 years</option>
+                                    <option value="46-60">46-60 years</option>
+                                    <option value="60+">60+ years</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="targetSegment" class="form-label">Client Segment</label>
+                                <select class="form-select" id="targetSegment" name="target_segment">
+                                    <option value="">All Segments</option>
+                                    <option value="Premium">Premium</option>
+                                    <option value="Gold">Gold</option>
+                                    <option value="Silver">Silver</option>
+                                    <option value="Standard">Standard</option>
+                                    <option value="Basic">Basic</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-block" id="simulateBtn">
+                                <i class="fas fa-play"></i> Run Simulation
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-block" id="resetBtn">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Quick Stats Panel -->
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h3><i class="fas fa-chart-pie"></i> Quick Stats</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalClientsCount">-</div>
+                            <div class="stat-label">Total Clients</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="avgPropensityScore">-</div>
+                            <div class="stat-label">Avg Propensity</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="highPropensityCount">-</div>
+                            <div class="stat-label">High Propensity</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="expectedResponsesCount">-</div>
+                            <div class="stat-label">Expected Responses</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Panel: Visualizations and Results -->
+        <div class="main-panel">
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-overlay" style="display: none;">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Running simulation...</p>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" style="display: none;">
+                <!-- Scenario Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card primary">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-value" id="expectedResponses">-</div>
+                            <div class="card-label">Expected Responses</div>
+                            <div class="card-change" id="responseChange">-</div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="summary-card warning">
+                        <div class="card-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-value" id="expectedROI">-</div>
+                            <div class="card-label">Expected ROI</div>
+                            <div class="card-change" id="roiChange">-</div>
+                        </div>
+                    </div>
+
+                    <div class="summary-card info">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-value" id="responseRate">-</div>
+                            <div class="card-label">Response Rate</div>
+                            <div class="card-change" id="rateChange">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <!-- Propensity Distribution -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-bar"></i> Propensity Distribution</h3>
+                            <div class="chart-actions">
+                                <button class="btn btn-sm btn-outline-secondary" id="propensityChartOptions">
+                                    <i class="fas fa-cog"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="propensityChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Budget Sweep Analysis -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-line"></i> Budget Impact Analysis</h3>
+                            <div class="chart-actions">
+                                <button class="btn btn-sm btn-outline-secondary" id="budgetChartOptions">
+                                    <i class="fas fa-cog"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="budgetSweepChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Segment Breakdown -->
+                <div class="segment-breakdown" id="segmentBreakdown" style="display: none;">
+                    <div class="breakdown-header">
+                        <h3><i class="fas fa-layer-group"></i> Segment Performance Breakdown</h3>
+                    </div>
+                    <div class="breakdown-content">
+                        <div class="segment-cards" id="segmentCards">
+                            <!-- Dynamic segment cards -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Message (shown initially) -->
+            <div id="welcomeMessage" class="welcome-section">
+                <div class="welcome-content">
+                    <i class="fas fa-bullseye welcome-icon"></i>
+                    <h2>Welcome to Campaign Propensity & Simulator</h2>
+                    <p>Configure your campaign parameters in the left panel and click "Run Simulation" to:</p>
+                    <ul class="welcome-features">
+                        <li><i class="fas fa-check"></i> Analyze client response propensity scores</li>
+                        <li><i class="fas fa-check"></i> Simulate campaign outcomes and ROI</li>
+                        <li><i class="fas fa-check"></i> Optimize budget allocation strategies</li>
+                        <li><i class="fas fa-check"></i> Identify high-value target segments</li>
+                    </ul>
+                    <div class="welcome-actions">
+                        <button class="btn btn-primary" onclick="document.getElementById('campaignChannel').focus()">
+                            <i class="fas fa-rocket"></i> Get Started
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/campaign_simulator.js') }}?v=20250922"></script>
+{% endblock %}

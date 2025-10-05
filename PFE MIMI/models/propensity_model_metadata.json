@@ -1,0 +1,10 @@
+{
+  "model_type": "LogisticRegression",
+  "training_date": "2025-09-21T18:48:18.973962",
+  "auc_score": 0.6400430281027296,
+  "avg_precision": 0.019205842867611383,
+  "cv_mean": 0.6962399685736194,
+  "cv_std": 0.020494559821125566,
+  "model_path": "models\\propensity_model.joblib",
+  "preprocessor_path": "models\\propensity_preprocessor.joblib"
+}

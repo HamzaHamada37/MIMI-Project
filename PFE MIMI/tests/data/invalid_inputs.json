@@ -1,0 +1,42 @@
+[
+  {
+    "city": "Casablanca",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "Outdoor",
+    "budget_allocated": "not_a_number",
+    "client_count": 5124
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 52465.15,
+    "client_count": -100
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 999999999999999,
+    "client_count": 5124
+  },
+  {
+    "city": "",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 52465.15,
+    "client_count": 5124
+  },
+  {
+    "city": "Casablanca",
+    "sector": null,
+    "bank": "SGMB",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 52465.15,
+    "client_count": 5124
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "sql_injection": [
+    "'; DROP TABLE users; --",
+    "' OR '1'='1",
+    "'; SELECT * FROM budget_scenarios; --",
+    "' UNION SELECT * FROM sqlite_master --",
+    "admin'--",
+    "' OR 1=1 --"
+  ],
+  "xss": [
+    "<script>alert('xss')</script>",
+    "javascript:alert('xss')",
+    "<img src=x onerror=alert('xss')>",
+    "<svg onload=alert('xss')>",
+    "';alert('xss');//"
+  ],
+  "command_injection": [
+    "; ls -la",
+    "| dir",
+    "&& whoami",
+    "; cat /etc/passwd",
+    "| type C:\\Windows\\System32\\drivers\\etc\\hosts"
+  ],
+  "path_traversal": [
+    "../../../etc/passwd",
+    "..\\..\\..\\windows\\system32\\drivers\\etc\\hosts",
+    "....//....//....//etc/passwd",
+    "%2e%2e%2f%2e%2e%2f%2e%2e%2fetc%2fpasswd"
+  ]
+}

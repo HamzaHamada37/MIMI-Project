@@ -13,6 +13,10 @@
                     <i class="fas fa-chart-bar"></i>
                     View Dashboard
                 </a>
+                <a href="{{ url_for('campaign_simulator') }}" class="btn btn-primary btn-featured">
+                    <i class="fas fa-bullseye"></i>
+                    Campaign Simulator
+                </a>
                 <a href="{{ url_for('client_analysis') }}" class="btn btn-primary">
                     <i class="fas fa-users"></i>
                     Client Analysis
@@ -63,6 +67,17 @@
                 <h3>Client Analysis</h3>
                 <p>Upload and analyze client data with interactive visualizations and insights</p>
             </div>
+            <div class="feature-card feature-card-highlighted">
+                <div class="feature-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>Campaign Simulator</h3>
+                <p>Analyze client propensity and simulate marketing campaign outcomes with AI-powered predictions</p>
+                <a href="{{ url_for('campaign_simulator') }}" class="feature-link">
+                    <i class="fas fa-arrow-right"></i>
+                    Try Simulator
+                </a>
+            </div>
             <div class="feature-card">
                 <div class="feature-icon">
                     <i class="fas fa-shield-alt"></i>
@@ -83,6 +98,10 @@
                 <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-large">
                     <i class="fas fa-rocket"></i>
                     Launch Dashboard
+                </a>
+                <a href="{{ url_for('campaign_simulator') }}" class="btn btn-primary btn-large btn-featured">
+                    <i class="fas fa-bullseye"></i>
+                    Campaign Simulator
                 </a>
                 <a href="{{ url_for('client_analysis') }}" class="btn btn-secondary btn-large">
                     <i class="fas fa-chart-line"></i>

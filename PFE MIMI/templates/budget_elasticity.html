@@ -1,0 +1,2023 @@
+{% extends "base.html" %}
+
+{% block title %}Budget Elasticity Analysis - MIMI{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <!-- Page Header with Advanced Controls -->
+    <div class="page-header">
+        <div class="page-header-content">
+            <div class="page-title">
+                <i class="fas fa-chart-line"></i>
+                <h1>Budget Elasticity Analysis</h1>
+                <div class="page-actions">
+                    <!-- Guided Tour Button -->
+                    <button type="button" class="btn btn-outline-primary btn-sm" id="startTourBtn"
+                            title="Take a guided tour" aria-label="Start guided tour">
+                        <i class="fas fa-question-circle"></i>
+                        <span class="btn-text">Tour</span>
+                    </button>
+
+                    <!-- Comparison Mode Toggle -->
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="comparisonModeBtn"
+                            title="Enable comparison mode" aria-label="Toggle comparison mode">
+                        <i class="fas fa-columns"></i>
+                        <span class="btn-text">Compare</span>
+                    </button>
+
+                    <!-- Dashboard Customization -->
+                    <button type="button" class="btn btn-outline-info btn-sm" id="customizeDashboardBtn"
+                            title="Customize dashboard layout" aria-label="Customize dashboard">
+                        <i class="fas fa-cog"></i>
+                        <span class="btn-text">Customize</span>
+                    </button>
+
+                    <!-- Keyboard Shortcuts Help -->
+                    <button type="button" class="btn btn-outline-dark btn-sm" id="keyboardShortcutsBtn"
+                            title="View keyboard shortcuts" aria-label="Show keyboard shortcuts">
+                        <i class="fas fa-keyboard"></i>
+                        <span class="btn-text">Shortcuts</span>
+                    </button>
+                </div>
+            </div>
+            <div class="page-subtitle">
+                <p>Optimize marketing budget allocation with AI-powered elasticity modeling</p>
+                <div class="page-breadcrumb" aria-label="Breadcrumb navigation">
+                    <span class="breadcrumb-item">Dashboard</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="breadcrumb-item active">Budget Elasticity</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Indicator for Multi-step Process -->
+        <div class="progress-indicator" id="processProgress" style="display: none;">
+            <div class="progress-steps">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Setup</div>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Analysis</div>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Results</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 33%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="alert-container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }}" role="alert" aria-live="polite">
+                        <i class="fas fa-{{ 'exclamation-triangle' if category == 'error' else 'check-circle' if category == 'success' else 'info-circle' }}"></i>
+                        {{ message }}
+                        <button type="button" class="alert-close" onclick="this.parentElement.style.display='none'" aria-label="Close alert">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Model Status Warning -->
+    {% if not models_loaded %}
+    <div class="alert alert-warning" role="alert" aria-live="polite">
+        <i class="fas fa-exclamation-triangle"></i>
+        <strong>Warning:</strong> ML models are not loaded. Please ensure the models are trained and available.
+        <div class="alert-actions">
+            <button type="button" class="btn btn-sm btn-outline-warning" onclick="location.reload()">
+                <i class="fas fa-sync-alt"></i> Retry Loading
+            </button>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Scenario Builder Modal -->
+    <div class="modal fade" id="scenarioBuilderModal" tabindex="-1" role="dialog" aria-labelledby="scenarioBuilderTitle" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="scenarioBuilderTitle">
+                        <i class="fas fa-magic"></i>
+                        Interactive Scenario Builder
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="scenario-builder-container">
+                        <!-- Drag and Drop Components -->
+                        <div class="builder-sidebar">
+                            <h6>Components</h6>
+                            <div class="component-palette">
+                                <div class="draggable-component" data-component="budget-slider" draggable="true">
+                                    <i class="fas fa-sliders-h"></i>
+                                    <span>Budget Slider</span>
+                                </div>
+                                <div class="draggable-component" data-component="target-selector" draggable="true">
+                                    <i class="fas fa-bullseye"></i>
+                                    <span>Target Selector</span>
+                                </div>
+                                <div class="draggable-component" data-component="kpi-card" draggable="true">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>KPI Card</span>
+                                </div>
+                                <div class="draggable-component" data-component="chart-widget" draggable="true">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Chart Widget</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Drop Zone -->
+                        <div class="builder-canvas" id="scenarioCanvas">
+                            <div class="canvas-header">
+                                <h6>Scenario Canvas</h6>
+                                <div class="canvas-actions">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="undoBtn" title="Undo last action">
+                                        <i class="fas fa-undo"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="redoBtn" title="Redo last action">
+                                        <i class="fas fa-redo"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" id="clearCanvasBtn" title="Clear canvas">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="drop-zone" id="dropZone">
+                                <div class="drop-zone-placeholder">
+                                    <i class="fas fa-mouse-pointer"></i>
+                                    <p>Drag components here to build your scenario</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveScenarioBtn">
+                        <i class="fas fa-save"></i>
+                        Save Scenario
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Mode Panel -->
+    <div class="comparison-panel" id="comparisonPanel" style="display: none;">
+        <div class="comparison-header">
+            <h5>
+                <i class="fas fa-columns"></i>
+                Scenario Comparison
+            </h5>
+            <div class="comparison-controls">
+                <button type="button" class="btn btn-sm btn-outline-primary" id="addScenarioBtn">
+                    <i class="fas fa-plus"></i>
+                    Add Scenario
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="exportComparisonBtn">
+                    <i class="fas fa-download"></i>
+                    Export
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-danger" id="closeComparisonBtn">
+                    <i class="fas fa-times"></i>
+                    Close
+                </button>
+            </div>
+        </div>
+        <div class="comparison-content">
+            <div class="scenario-tabs" id="scenarioTabs">
+                <div class="scenario-tab active" data-scenario="1">
+                    <span class="tab-title">Scenario 1</span>
+                    <button type="button" class="tab-close" title="Remove scenario">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="comparison-grid" id="comparisonGrid">
+                <!-- Dynamic comparison content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced Search and Filter Panel -->
+    <div class="search-filter-panel" id="searchFilterPanel">
+        <div class="search-container">
+            <div class="search-input-group">
+                <input type="text" class="form-control" id="globalSearch"
+                       placeholder="Search scenarios, data, or insights..."
+                       aria-label="Global search">
+                <div class="input-group-append">
+                    <button class="btn btn-outline-secondary" type="button" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-filter"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <h6 class="dropdown-header">Filter Options</h6>
+                        <div class="dropdown-item-group">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="filterScenarios" checked>
+                                <label class="form-check-label" for="filterScenarios">Scenarios</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="filterPredictions" checked>
+                                <label class="form-check-label" for="filterPredictions">Predictions</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="filterInsights" checked>
+                                <label class="form-check-label" for="filterInsights">Insights</label>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item-group">
+                            <label class="dropdown-item-label">Date Range</label>
+                            <input type="date" class="form-control form-control-sm" id="filterDateFrom">
+                            <input type="date" class="form-control form-control-sm" id="filterDateTo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="search-suggestions" id="searchSuggestions" style="display: none;">
+                <!-- Dynamic search suggestions will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Guided Tour Overlay -->
+    <div class="tour-overlay" id="tourOverlay" style="display: none;">
+        <div class="tour-backdrop"></div>
+        <div class="tour-spotlight" id="tourSpotlight"></div>
+        <div class="tour-tooltip" id="tourTooltip">
+            <div class="tour-content">
+                <div class="tour-header">
+                    <h6 class="tour-title" id="tourTitle">Welcome to Budget Elasticity Analysis</h6>
+                    <button type="button" class="tour-close" id="tourCloseBtn" aria-label="Close tour">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="tour-body">
+                    <p class="tour-description" id="tourDescription">
+                        Let's take a quick tour to help you get started with budget elasticity analysis.
+                    </p>
+                </div>
+                <div class="tour-footer">
+                    <div class="tour-progress">
+                        <span class="tour-step-counter" id="tourStepCounter">1 of 8</span>
+                        <div class="tour-progress-bar">
+                            <div class="tour-progress-fill" id="tourProgressFill" style="width: 12.5%"></div>
+                        </div>
+                    </div>
+                    <div class="tour-actions">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="tourSkipBtn">Skip Tour</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="tourPrevBtn" style="display: none;">Previous</button>
+                        <button type="button" class="btn btn-sm btn-primary" id="tourNextBtn">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contextual Help System -->
+    <div class="help-system" id="helpSystem">
+        <div class="help-trigger" id="helpTrigger" title="Get help">
+            <i class="fas fa-question-circle"></i>
+        </div>
+        <div class="help-panel" id="helpPanel" style="display: none;">
+            <div class="help-header">
+                <h6>Contextual Help</h6>
+                <button type="button" class="help-close" id="helpCloseBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="help-content" id="helpContent">
+                <div class="help-section">
+                    <h6>Quick Tips</h6>
+                    <ul class="help-tips">
+                        <li>Use the budget slider to see real-time elasticity changes</li>
+                        <li>Enable comparison mode to analyze multiple scenarios</li>
+                        <li>Click on charts for detailed insights</li>
+                        <li>Use keyboard shortcuts for faster navigation</li>
+                    </ul>
+                </div>
+                <div class="help-section">
+                    <h6>Need More Help?</h6>
+                    <div class="help-actions">
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="restartTourBtn">
+                            <i class="fas fa-play"></i>
+                            Restart Tour
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-info" id="viewDocsBtn">
+                            <i class="fas fa-book"></i>
+                            Documentation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal fade" id="keyboardShortcutsModal" tabindex="-1" role="dialog" aria-labelledby="shortcutsTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="shortcutsTitle">
+                        <i class="fas fa-keyboard"></i>
+                        Keyboard Shortcuts
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="shortcuts-grid">
+                        <div class="shortcuts-section">
+                            <h6>Navigation</h6>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>H</kbd>
+                                <span>Toggle help panel</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>T</kbd>
+                                <span>Start guided tour</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>/</kbd>
+                                <span>Focus search</span>
+                            </div>
+                        </div>
+                        <div class="shortcuts-section">
+                            <h6>Analysis</h6>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>Enter</kbd>
+                                <span>Run analysis</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>R</kbd>
+                                <span>Reset form</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>S</kbd>
+                                <span>Save scenario</span>
+                            </div>
+                        </div>
+                        <div class="shortcuts-section">
+                            <h6>Comparison</h6>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>C</kbd>
+                                <span>Toggle comparison mode</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>N</kbd>
+                                <span>New scenario</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>D</kbd>
+                                <span>Duplicate scenario</span>
+                            </div>
+                        </div>
+                        <div class="shortcuts-section">
+                            <h6>Export & Share</h6>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>E</kbd>
+                                <span>Export results</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>P</kbd>
+                                <span>Print report</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>
+                                <span>Share scenario</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="printShortcutsBtn">
+                        <i class="fas fa-print"></i>
+                        Print Reference
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Customization Panel -->
+    <div class="customization-panel" id="customizationPanel" style="display: none;">
+        <div class="customization-header">
+            <h5>
+                <i class="fas fa-cog"></i>
+                Customize Dashboard
+            </h5>
+            <button type="button" class="customization-close" id="customizationCloseBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="customization-content">
+            <div class="customization-section">
+                <h6>Widget Layout</h6>
+                <div class="layout-options">
+                    <div class="layout-option" data-layout="grid">
+                        <div class="layout-preview layout-grid"></div>
+                        <span>Grid Layout</span>
+                    </div>
+                    <div class="layout-option active" data-layout="masonry">
+                        <div class="layout-preview layout-masonry"></div>
+                        <span>Masonry Layout</span>
+                    </div>
+                    <div class="layout-option" data-layout="columns">
+                        <div class="layout-preview layout-columns"></div>
+                        <span>Column Layout</span>
+                    </div>
+                </div>
+            </div>
+            <div class="customization-section">
+                <h6>Widget Visibility</h6>
+                <div class="widget-toggles">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggleKpiCards" checked>
+                        <label class="form-check-label" for="toggleKpiCards">KPI Cards</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggleElasticityChart" checked>
+                        <label class="form-check-label" for="toggleElasticityChart">Elasticity Chart</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggleRoiChart" checked>
+                        <label class="form-check-label" for="toggleRoiChart">ROI Chart</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggleComparisonChart" checked>
+                        <label class="form-check-label" for="toggleComparisonChart">Comparison Chart</label>
+                    </div>
+                </div>
+            </div>
+            <div class="customization-section">
+                <h6>Theme Options</h6>
+                <div class="theme-options">
+                    <div class="theme-option active" data-theme="default">
+                        <div class="theme-preview theme-default"></div>
+                        <span>Default</span>
+                    </div>
+                    <div class="theme-option" data-theme="dark">
+                        <div class="theme-preview theme-dark"></div>
+                        <span>Dark</span>
+                    </div>
+                    <div class="theme-option" data-theme="high-contrast">
+                        <div class="theme-preview theme-high-contrast"></div>
+                        <span>High Contrast</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="customization-footer">
+            <button type="button" class="btn btn-outline-secondary" id="resetCustomizationBtn">
+                <i class="fas fa-undo"></i>
+                Reset to Default
+            </button>
+            <button type="button" class="btn btn-primary" id="saveCustomizationBtn">
+                <i class="fas fa-save"></i>
+                Save Changes
+            </button>
+        </div>
+    </div>
+
+    <!-- KPI Dashboard -->
+    <div class="kpi-dashboard">
+        <div class="kpi-grid">
+            <div class="kpi-card" role="region" aria-labelledby="kpi-campaigns">
+                <div class="kpi-icon">
+                    <i class="fas fa-bullhorn" aria-hidden="true"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3 id="kpi-campaigns" class="kpi-title">Total Campaigns</h3>
+                    <div class="kpi-value" aria-describedby="kpi-campaigns">
+                        {{ "{:,}".format(summary_stats.total_campaigns) }}
+                    </div>
+                    <div class="kpi-subtitle">Historical data points</div>
+                </div>
+            </div>
+
+            <div class="kpi-card" role="region" aria-labelledby="kpi-budget">
+                <div class="kpi-icon">
+                    <i class="fas fa-dollar-sign" aria-hidden="true"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3 id="kpi-budget" class="kpi-title">Total Budget</h3>
+                    <div class="kpi-value" aria-describedby="kpi-budget">
+                        ${{ "{:,.0f}".format(summary_stats.total_budget) }}
+                    </div>
+                    <div class="kpi-subtitle">Analyzed investment</div>
+                </div>
+            </div>
+
+            <div class="kpi-card" role="region" aria-labelledby="kpi-response">
+                <div class="kpi-icon">
+                    <i class="fas fa-mouse-pointer" aria-hidden="true"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3 id="kpi-response" class="kpi-title">Avg Response Rate</h3>
+                    <div class="kpi-value" aria-describedby="kpi-response">
+                        {{ "{:.2%}".format(summary_stats.avg_response_rate) }}
+                    </div>
+                    <div class="kpi-subtitle">Campaign engagement</div>
+                </div>
+            </div>
+
+            <div class="kpi-card" role="region" aria-labelledby="kpi-roi">
+                <div class="kpi-icon">
+                    <i class="fas fa-chart-pie" aria-hidden="true"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3 id="kpi-roi" class="kpi-title">Average ROI</h3>
+                    <div class="kpi-value {{ 'positive' if summary_stats.avg_roi > 0 else 'negative' }}" aria-describedby="kpi-roi">
+                        {{ "{:.2%}".format(summary_stats.avg_roi) }}
+                    </div>
+                    <div class="kpi-subtitle">Return on investment</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Analysis Section -->
+    <div class="analysis-container">
+        <div class="analysis-grid">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h2>
+                            <i class="fas fa-sliders-h" aria-hidden="true"></i>
+                            Budget Analysis Controls
+                        </h2>
+                        <div class="panel-subtitle">Configure your analysis parameters</div>
+                    </div>
+
+                    <form method="POST" id="elasticityForm" class="analysis-form" novalidate>
+                        <!-- Client Segment Selection -->
+                        <fieldset class="form-section">
+                            <legend class="section-title">
+                                <i class="fas fa-users" aria-hidden="true"></i>
+                                Client Segment Selection
+                            </legend>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="city" class="form-label">
+                                        City <span class="required" aria-label="required">*</span>
+                                    </label>
+                                    <select class="form-select" id="city" name="city" required aria-describedby="city-help">
+                                        <option value="">Choose a city...</option>
+                                        {% for city in segments.cities %}
+                                        <option value="{{ city }}" {% if input_data and input_data.city == city %}selected{% endif %}>
+                                            {{ city }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                    <div id="city-help" class="form-help">Select the target city for analysis</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="sector" class="form-label">
+                                        Business Sector <span class="required" aria-label="required">*</span>
+                                    </label>
+                                    <select class="form-select" id="sector" name="sector" required aria-describedby="sector-help">
+                                        <option value="">Choose a sector...</option>
+                                        {% for sector in segments.sectors %}
+                                        <option value="{{ sector }}" {% if input_data and input_data.sector == sector %}selected{% endif %}>
+                                            {{ sector }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                    <div id="sector-help" class="form-help">Select the business sector to analyze</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="budget_allocation_percentage" class="form-label">
+                                        Budget Allocation Percentage <span class="required" aria-label="required">*</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="number"
+                                               class="form-control"
+                                               id="budget_allocation_percentage"
+                                               name="budget_allocation_percentage"
+                                               min="0"
+                                               max="100"
+                                               step="0.1"
+                                               value="{{ input_data.budget_allocation_percentage if input_data else 25.0 }}"
+                                               required
+                                               aria-describedby="allocation-help allocation-range"
+                                               placeholder="25.0">
+                                        <div class="input-suffix">%</div>
+                                    </div>
+                                    <div class="slider-container">
+                                        <input type="range"
+                                               class="form-slider"
+                                               id="allocation_slider"
+                                               min="0"
+                                               max="100"
+                                               step="0.1"
+                                               value="{{ input_data.budget_allocation_percentage if input_data else 25.0 }}"
+                                               aria-label="Budget allocation percentage slider">
+                                        <div class="slider-labels">
+                                            <span>0%</span>
+                                            <span>100%</span>
+                                        </div>
+                                    </div>
+                                    <div id="allocation-help" class="form-help">Specify what percentage of the total budget should be allocated to this client segment</div>
+                                    <div id="allocation-range" class="form-help">Range: 0% - 100% of total budget</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="campaign_type" class="form-label">
+                                        Campaign Type <span class="required" aria-label="required">*</span>
+                                    </label>
+                                    <select class="form-select" id="campaign_type" name="campaign_type" required aria-describedby="campaign-help">
+                                        <option value="">Choose campaign type...</option>
+                                        {% for campaign_type in segments.campaign_types %}
+                                        <option value="{{ campaign_type }}" {% if input_data and input_data.campaign_type == campaign_type %}selected{% endif %}>
+                                            {{ campaign_type }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                    <div id="campaign-help" class="form-help">Select the marketing campaign type</div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+
+
+                        <!-- Time Period Selection -->
+                        <fieldset class="form-section">
+                            <legend class="section-title">
+                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                Analysis Time Period
+                            </legend>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="time_period" class="form-label">Analysis Period</label>
+                                    <select class="form-select" id="time_period" name="time_period" aria-describedby="period-help">
+                                        <option value="monthly" selected>Monthly Analysis</option>
+                                        <option value="quarterly">Quarterly Analysis</option>
+                                        <option value="annual">Annual Analysis</option>
+                                    </select>
+                                    <div id="period-help" class="form-help">Select the time period for elasticity analysis</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="forecast_months" class="form-label">Forecast Horizon</label>
+                                    <select class="form-select" id="forecast_months" name="forecast_months" aria-describedby="forecast-help">
+                                        <option value="3">3 Months</option>
+                                        <option value="6" selected>6 Months</option>
+                                        <option value="12">12 Months</option>
+                                    </select>
+                                    <div id="forecast-help" class="form-help">How far ahead to project results</div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Action Buttons -->
+                        <div class="form-actions">
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg"
+                                    {% if not models_loaded %}disabled aria-disabled="true"{% endif %}
+                                    id="analyzeBtn">
+                                <span class="btn-icon">
+                                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                                </span>
+                                <span class="btn-text">Analyze Budget Elasticity</span>
+                                <span class="btn-loading" style="display: none;">
+                                    <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                                    Analyzing...
+                                </span>
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    id="apiTestBtn"
+                                    {% if not models_loaded %}disabled aria-disabled="true"{% endif %}>
+                                <i class="fas fa-code" aria-hidden="true"></i>
+                                Test API Endpoint
+                            </button>
+
+                            <button type="reset" class="btn btn-outline-secondary" id="resetBtn">
+                                <i class="fas fa-undo" aria-hidden="true"></i>
+                                Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="results-panel">
+                {% if predictions %}
+                <!-- Prediction Results -->
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h2>
+                            <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                            Prediction Results
+                        </h2>
+                        <div class="panel-subtitle">AI-powered budget elasticity insights</div>
+                    </div>
+
+                    <div class="results-grid" id="predictionResultsGrid">
+                        <div class="result-card primary" role="region" aria-labelledby="result-response" id="responseRateCard">
+                            <div class="result-icon">
+                                <i class="fas fa-mouse-pointer" aria-hidden="true"></i>
+                            </div>
+                            <div class="result-content">
+                                <h3 id="result-response" class="result-title">Response Rate</h3>
+                                <div class="result-value" aria-describedby="result-response" id="responseRateValue">
+                                    {{ "{:.2%}".format(predictions.response_rate) if predictions else "0.00%" }}
+                                </div>
+                                <div class="result-change">
+                                    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                                    Expected engagement
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-card success" role="region" aria-labelledby="result-revenue" id="revenueCard">
+                            <div class="result-icon">
+                                <i class="fas fa-dollar-sign" aria-hidden="true"></i>
+                            </div>
+                            <div class="result-content">
+                                <h3 id="result-revenue" class="result-title">Revenue Generated</h3>
+                                <div class="result-value" aria-describedby="result-revenue" id="revenueValue">
+                                    ${{ "{:,.0f}".format(predictions.revenue_generated) if predictions else "0" }}
+                                </div>
+                                <div class="result-change">
+                                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                                    Projected income
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-card {{ 'success' if predictions and predictions.roi > 0 else 'danger' }}" role="region" aria-labelledby="result-roi" id="roiCard">
+                            <div class="result-icon">
+                                <i class="fas fa-percentage" aria-hidden="true"></i>
+                            </div>
+                            <div class="result-content">
+                                <h3 id="result-roi" class="result-title">Return on Investment</h3>
+                                <div class="result-value" aria-describedby="result-roi" id="roiValue">
+                                    {{ "{:.2%}".format(predictions.roi) if predictions else "0.00%" }}
+                                </div>
+                                <div class="result-change" id="roiChange">
+                                    <i class="fas fa-{{ 'arrow-up' if predictions and predictions.roi > 0 else 'arrow-down' }}" aria-hidden="true" id="roiIcon"></i>
+                                    <span id="roiText">{{ 'Profitable' if predictions and predictions.roi > 0 else 'Loss expected' }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-card {{ 'success' if predictions and predictions.profit > 0 else 'danger' }}" role="region" aria-labelledby="result-profit" id="profitCard">
+                            <div class="result-icon">
+                                <i class="fas fa-coins" aria-hidden="true"></i>
+                            </div>
+                            <div class="result-content">
+                                <h3 id="result-profit" class="result-title">Net Profit</h3>
+                                <div class="result-value" aria-describedby="result-profit" id="profitValue">
+                                    ${{ "{:,.0f}".format(predictions.profit) if predictions else "0" }}
+                                </div>
+                                <div class="result-change" id="profitChange">
+                                    <i class="fas fa-{{ 'plus' if predictions and predictions.profit > 0 else 'minus' }}" aria-hidden="true" id="profitIcon"></i>
+                                    After expenses
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Metrics -->
+                    <div class="metrics-section" id="detailedMetricsSection">
+                        <h3 class="metrics-title">
+                            <i class="fas fa-analytics" aria-hidden="true"></i>
+                            Detailed Metrics
+                        </h3>
+                        <div class="metrics-grid" id="metricsGrid">
+                            <div class="metric-item">
+                                <span class="metric-label">Budget per Client:</span>
+                                <span class="metric-value" id="budgetPerClientValue">${{ "{:.2f}".format(predictions.budget_per_client) if predictions else "0.00" }}</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Cost per Acquisition:</span>
+                                <span class="metric-value" id="costPerAcquisitionValue">${{ "{:.2f}".format(predictions.cost_per_acquisition) if predictions else "0.00" }}</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Revenue per Client:</span>
+                                <span class="metric-value" id="revenuePerClientValue">${{ "{:.2f}".format(predictions.revenue_generated / input_data.client_count if predictions and input_data and input_data.client_count > 0 else 0) }}</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Conversion Rate:</span>
+                                <span class="metric-value" id="conversionRateValue">{{ "{:.2%}".format(predictions.response_rate) if predictions else "0.00%" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <!-- Empty State -->
+                <div class="panel-card empty-state">
+                    <div class="empty-content">
+                        <div class="empty-icon">
+                            <i class="fas fa-chart-line" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="empty-title">Ready for Analysis</h3>
+                        <p class="empty-description">
+                            Configure your parameters in the control panel and click "Analyze Budget Elasticity"
+                            to generate AI-powered predictions and insights.
+                        </p>
+                        <div class="empty-features">
+                            <div class="feature-item">
+                                <i class="fas fa-brain" aria-hidden="true"></i>
+                                <span>Machine Learning Predictions</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-chart-area" aria-hidden="true"></i>
+                                <span>Elasticity Curve Analysis</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-target" aria-hidden="true"></i>
+                                <span>ROI Optimization</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Comprehensive Charts Section -->
+    <div class="charts-container" id="chartsSection" style="display: none;">
+        <!-- Chart Grid Layout -->
+        <div class="budget-charts-grid">
+
+
+            <!-- 2. ROI Trend Chart -->
+            <div class="budget-chart-interactive">
+                <div class="budget-chart-header">
+                    <div class="budget-chart-title">
+                        <div class="budget-chart-icon">
+                            <i class="fas fa-chart-area" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h3>ROI Trend Analysis</h3>
+                            <p class="budget-chart-subtitle">Return on Investment Across Budget Levels</p>
+                        </div>
+                    </div>
+                    <div class="budget-chart-controls">
+                        <button type="button" class="budget-chart-btn" id="zoomROITrend" title="Zoom">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                        <button type="button" class="budget-chart-btn" id="resetROITrend" title="Reset Zoom">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                        <button type="button" class="budget-chart-btn" id="exportROITrend" title="Export">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="budget-chart-content">
+                    <canvas id="roiTrendChart" aria-label="ROI trend analysis showing return on investment across different budget levels"></canvas>
+                </div>
+                <div class="budget-chart-legend">
+                    <div class="budget-legend-item">
+                        <div class="budget-legend-color" style="background: #28a745;"></div>
+                        <span>ROI Percentage</span>
+                    </div>
+                    <div class="budget-legend-item">
+                        <div class="budget-legend-color" style="background: #ffc107;"></div>
+                        <span>Profit Margin</span>
+                    </div>
+                    <div class="budget-legend-item">
+                        <div class="budget-legend-color" style="background: #EF4444;"></div>
+                        <span>Break-even Line</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Segment Comparison Chart -->
+            <div class="budget-chart-interactive">
+                <div class="budget-chart-header">
+                    <div class="budget-chart-title">
+                        <div class="budget-chart-icon">
+                            <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h3>Segment Comparison</h3>
+                            <p class="budget-chart-subtitle">Performance Across Client Segments</p>
+                        </div>
+                    </div>
+                    <div class="budget-chart-controls">
+                        <button type="button" class="budget-chart-btn" id="zoomSegmentComparison" title="Zoom">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                        <button type="button" class="budget-chart-btn" id="resetSegmentComparison" title="Reset Zoom">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                        <button type="button" class="budget-chart-btn" id="exportSegmentComparison" title="Export">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="budget-chart-content">
+                    <canvas id="segmentComparisonChart" aria-label="Segment comparison chart showing performance metrics across different client segments"></canvas>
+                </div>
+                <div class="budget-chart-legend">
+                    <div class="budget-legend-item">
+                        <div class="budget-legend-color" style="background: #D4AF37;"></div>
+                        <span>ROI</span>
+                    </div>
+                    <div class="budget-legend-item">
+                        <div class="budget-legend-color" style="background: #28a745;"></div>
+                        <span>Response Rate</span>
+                    </div>
+                    <div class="budget-legend-item">
+                        <div class="budget-legend-color" style="background: #17a2b8;"></div>
+                        <span>Revenue per Client</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Budget Allocation Pie Chart -->
+            <div class="budget-chart-interactive">
+                <div class="budget-chart-header">
+                    <div class="budget-chart-title">
+                        <div class="budget-chart-icon">
+                            <i class="fas fa-chart-pie" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h3>Budget Allocation</h3>
+                            <p class="budget-chart-subtitle">Optimal Budget Distribution</p>
+                        </div>
+                    </div>
+                    <div class="budget-chart-controls">
+                        <button type="button" class="budget-chart-btn" id="exportBudgetAllocation" title="Export">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="budget-chart-content">
+                    <canvas id="budgetAllocationChart" aria-label="Budget allocation pie chart showing optimal distribution of budget across categories"></canvas>
+                </div>
+            </div>
+
+            <!-- 5. Time Series Chart -->
+            <div class="budget-chart-interactive budget-layout-full">
+                <div class="budget-chart-header">
+                    <div class="budget-chart-title">
+                        <div class="budget-chart-icon">
+                            <i class="fas fa-chart-line" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h3>Historical Performance & Projections</h3>
+                            <p class="budget-chart-subtitle">Time Series Analysis with Future Predictions</p>
+                        </div>
+                    </div>
+                    <div class="budget-chart-controls">
+                        <button type="button" class="budget-chart-btn" id="zoomTimeSeries" title="Zoom">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                        <button type="button" class="budget-chart-btn" id="resetTimeSeries" title="Reset Zoom">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                        <button type="button" class="budget-chart-btn" id="exportTimeSeries" title="Export">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="budget-chart-content">
+                    <canvas id="timeSeriesChart" aria-label="Time series chart showing historical performance and future projections"></canvas>
+                </div>
+                <div class="budget-chart-legend">
+                    <div class="budget-legend-item">
+                        <div class="budget-legend-color" style="background: #D4AF37;"></div>
+                        <span>Historical ROI</span>
+                    </div>
+                    <div class="budget-legend-item">
+                        <div class="budget-legend-color" style="background: #28a745;"></div>
+                        <span>Projected ROI</span>
+                    </div>
+                    <div class="budget-legend-item">
+                        <div class="budget-legend-color" style="background: #17a2b8;"></div>
+                        <span>Historical Revenue</span>
+                    </div>
+                    <div class="budget-legend-item">
+                        <div class="budget-legend-color" style="background: #ffc107;"></div>
+                        <span>Projected Revenue</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legacy Charts Section -->
+    <div class="charts-container">
+        {% if predictions and predictions.elasticity_analysis %}
+
+
+
+        {% else %}
+        <!-- Chart Placeholders -->
+
+
+
+        {% endif %}
+    </div>
+
+    <!-- Results Summary Section -->
+    {% if predictions %}
+    <div class="summary-container">
+        <div class="panel-card">
+            <div class="panel-header">
+                <h2>
+                    <i class="fas fa-clipboard-list" aria-hidden="true"></i>
+                    Analysis Summary & Recommendations
+                </h2>
+                <div class="panel-subtitle">Key insights and actionable recommendations</div>
+            </div>
+
+            <div class="summary-content">
+                <div class="summary-grid">
+                    <!-- Key Insights -->
+                    <div class="summary-section">
+                        <h3 class="summary-title">
+                            <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                            Key Insights
+                        </h3>
+                        <ul class="insights-list">
+                            <li class="insight-item">
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                <span>Expected response rate of <strong>{{ "{:.2%}".format(predictions.response_rate) }}</strong> for this segment</span>
+                            </li>
+                            <li class="insight-item">
+                                <i class="fas fa-{{ 'check-circle' if predictions.roi > 0 else 'exclamation-triangle' }}" aria-hidden="true"></i>
+                                <span>Campaign {{ 'is profitable' if predictions.roi > 0 else 'may result in losses' }} with <strong>{{ "{:.2%}".format(predictions.roi) }}</strong> ROI</span>
+                            </li>
+                            <li class="insight-item">
+                                <i class="fas fa-chart-line" aria-hidden="true"></i>
+                                <span>Budget efficiency: <strong>${{ "{:.2f}".format(predictions.budget_per_client) }}</strong> per client</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="summary-section">
+                        <h3 class="summary-title">
+                            <i class="fas fa-bullseye" aria-hidden="true"></i>
+                            Recommendations
+                        </h3>
+                        <div class="recommendations-list">
+                            {% if predictions.roi > 0.2 %}
+                            <div class="recommendation-item success">
+                                <i class="fas fa-thumbs-up" aria-hidden="true"></i>
+                                <div class="recommendation-content">
+                                    <strong>Excellent ROI</strong>
+                                    <p>Consider increasing budget allocation for this high-performing segment.</p>
+                                </div>
+                            </div>
+                            {% elif predictions.roi > 0 %}
+                            <div class="recommendation-item warning">
+                                <i class="fas fa-balance-scale" aria-hidden="true"></i>
+                                <div class="recommendation-content">
+                                    <strong>Moderate Performance</strong>
+                                    <p>Monitor closely and consider A/B testing different approaches.</p>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="recommendation-item danger">
+                                <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                                <div class="recommendation-content">
+                                    <strong>Optimization Needed</strong>
+                                    <p>Consider reducing budget or changing targeting strategy for this segment.</p>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            {% if predictions.cost_per_acquisition > 100 %}
+                            <div class="recommendation-item info">
+                                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                <div class="recommendation-content">
+                                    <strong>High Acquisition Cost</strong>
+                                    <p>Cost per acquisition is ${{ "{:.0f}".format(predictions.cost_per_acquisition) }}. Consider optimizing targeting.</p>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Items -->
+                <div class="action-items">
+                    <h3 class="summary-title">
+                        <i class="fas fa-tasks" aria-hidden="true"></i>
+                        Next Steps
+                    </h3>
+                    <div class="actions-grid">
+                        <div class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-chart-line" aria-hidden="true"></i>
+                            </div>
+                            <div class="action-content">
+                                <h4>Monitor Performance</h4>
+                                <p>Track actual results against predictions</p>
+                            </div>
+                        </div>
+                        <div class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-cogs" aria-hidden="true"></i>
+                            </div>
+                            <div class="action-content">
+                                <h4>Optimize Targeting</h4>
+                                <p>Refine audience segments based on insights</p>
+                            </div>
+                        </div>
+                        <div class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-sync-alt" aria-hidden="true"></i>
+                            </div>
+                            <div class="action-content">
+                                <h4>Test Variations</h4>
+                                <p>A/B test different budget allocations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- API Test Modal -->
+<div class="modal fade" id="apiTestModal" tabindex="-1" aria-labelledby="apiTestModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="apiTestModalLabel">
+                    <i class="fas fa-code" aria-hidden="true"></i>
+                    API Endpoint Test
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="api-test-container">
+                    <div class="api-section">
+                        <h6 class="api-section-title">
+                            <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                            Request
+                        </h6>
+                        <div class="code-container">
+                            <pre id="apiRequest" class="code-block" aria-label="API request data"></pre>
+                            <button type="button" class="copy-btn" onclick="copyToClipboard('apiRequest')" aria-label="Copy request to clipboard">
+                                <i class="fas fa-copy" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="api-section">
+                        <h6 class="api-section-title">
+                            <i class="fas fa-arrow-down" aria-hidden="true"></i>
+                            Response
+                        </h6>
+                        <div class="code-container">
+                            <pre id="apiResponse" class="code-block" aria-label="API response data"></pre>
+                            <button type="button" class="copy-btn" onclick="copyToClipboard('apiResponse')" aria-label="Copy response to clipboard">
+                                <i class="fas fa-copy" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="api-info">
+                    <h6>API Endpoint Information</h6>
+                    <div class="endpoint-info">
+                        <div class="endpoint-item">
+                            <strong>URL:</strong> <code>/api/predict-elasticity</code>
+                        </div>
+                        <div class="endpoint-item">
+                            <strong>Method:</strong> <code>POST</code>
+                        </div>
+                        <div class="endpoint-item">
+                            <strong>Content-Type:</strong> <code>application/json</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                    Close
+                </button>
+                <button type="button" class="btn btn-primary" id="retestApi">
+                    <i class="fas fa-sync-alt" aria-hidden="true"></i>
+                    Test Again
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay" style="display: none;" aria-hidden="true">
+    <div class="loading-content">
+        <div class="loading-spinner">
+            <i class="fas fa-chart-line fa-spin" aria-hidden="true"></i>
+        </div>
+        <h3 class="loading-title">Analyzing Budget Elasticity</h3>
+        <p class="loading-description">Our AI models are processing your data...</p>
+        <div class="loading-progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Error Toast Container -->
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+    <div id="errorToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+            <i class="fas fa-exclamation-triangle text-warning me-2" aria-hidden="true"></i>
+            <strong class="me-auto">Validation Error</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body" id="errorToastBody">
+            <!-- Error message will be inserted here -->
+        </div>
+    </div>
+</div>
+
+<!-- Success Toast Container -->
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100; margin-top: 80px;">
+    <div id="successToast" class="toast" role="alert" aria-live="polite" aria-atomic="true">
+        <div class="toast-header">
+            <i class="fas fa-check-circle text-success me-2" aria-hidden="true"></i>
+            <strong class="me-auto">Success</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body" id="successToastBody">
+            <!-- Success message will be inserted here -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/budget_elasticity.js') }}"></script>
+<script>
+// Global variables
+let elasticityChart = null;
+let comparisonChart = null;
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+    initializeSliders();
+    initializeFormValidation();
+    initializeCharts();
+    initializeTooltips();
+});
+
+// Slider synchronization
+function initializeSliders() {
+    const budgetSlider = document.getElementById('budget_slider');
+    const budgetInput = document.getElementById('budget_allocated');
+    const clientsSlider = document.getElementById('clients_slider');
+    const clientsInput = document.getElementById('client_count');
+
+    // Budget slider sync
+    if (budgetSlider && budgetInput) {
+        budgetSlider.addEventListener('input', function() {
+            budgetInput.value = this.value;
+            validateField(budgetInput);
+        });
+
+        budgetInput.addEventListener('input', function() {
+            const value = Math.max(100, Math.min(10000, this.value));
+            budgetSlider.value = value;
+            this.value = value;
+        });
+    }
+
+    // Clients slider sync
+    if (clientsSlider && clientsInput) {
+        clientsSlider.addEventListener('input', function() {
+            clientsInput.value = this.value;
+            validateField(clientsInput);
+        });
+
+        clientsInput.addEventListener('input', function() {
+            const value = Math.max(10, Math.min(1000, this.value));
+            clientsSlider.value = value;
+            this.value = value;
+        });
+    }
+}
+
+// Form validation
+function initializeFormValidation() {
+    const form = document.getElementById('elasticityForm');
+    const inputs = form.querySelectorAll('input[required], select[required]');
+
+    inputs.forEach(input => {
+        input.addEventListener('blur', () => validateField(input));
+        input.addEventListener('input', () => clearFieldError(input));
+    });
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (validateForm()) {
+            submitForm();
+        }
+    });
+}
+
+function validateField(field) {
+    const value = field.value.trim();
+    let isValid = true;
+    let errorMessage = '';
+
+    // Required field validation
+    if (field.hasAttribute('required') && !value) {
+        isValid = false;
+        errorMessage = 'This field is required';
+    }
+
+    // Specific field validations
+    if (field.type === 'number' && value) {
+        const numValue = parseFloat(value);
+        const min = parseFloat(field.min);
+        const max = parseFloat(field.max);
+
+        if (isNaN(numValue)) {
+            isValid = false;
+            errorMessage = 'Please enter a valid number';
+        } else if (min && numValue < min) {
+            isValid = false;
+            errorMessage = `Value must be at least ${min}`;
+        } else if (max && numValue > max) {
+            isValid = false;
+            errorMessage = `Value must not exceed ${max}`;
+        }
+    }
+
+    // Update field appearance
+    if (isValid) {
+        field.classList.remove('is-invalid');
+        field.classList.add('is-valid');
+        removeFieldError(field);
+    } else {
+        field.classList.remove('is-valid');
+        field.classList.add('is-invalid');
+        showFieldError(field, errorMessage);
+    }
+
+    return isValid;
+}
+
+function clearFieldError(field) {
+    field.classList.remove('is-invalid', 'is-valid');
+    removeFieldError(field);
+}
+
+function showFieldError(field, message) {
+    removeFieldError(field);
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'invalid-feedback';
+    errorDiv.textContent = message;
+    errorDiv.setAttribute('role', 'alert');
+    field.parentNode.appendChild(errorDiv);
+}
+
+function removeFieldError(field) {
+    const errorDiv = field.parentNode.querySelector('.invalid-feedback');
+    if (errorDiv) {
+        errorDiv.remove();
+    }
+}
+
+function validateForm() {
+    const form = document.getElementById('elasticityForm');
+    const inputs = form.querySelectorAll('input[required], select[required]');
+    let isValid = true;
+
+    inputs.forEach(input => {
+        if (!validateField(input)) {
+            isValid = false;
+        }
+    });
+
+    return isValid;
+}
+
+// Form submission
+function submitForm() {
+    const form = document.getElementById('elasticityForm');
+    const submitBtn = document.getElementById('analyzeBtn');
+
+    // Show loading state
+    showLoading();
+    setButtonLoading(submitBtn, true);
+
+    // Submit form
+    const formData = new FormData(form);
+
+    fetch(form.action || window.location.pathname, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        if (response.ok) {
+            return response.text();
+        }
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+    })
+    .then(html => {
+        // Replace page content with response
+        document.documentElement.innerHTML = html;
+        showSuccessToast('Analysis completed successfully!');
+    })
+    .catch(error => {
+        console.error('Form submission error:', error);
+        showErrorToast('Failed to analyze budget elasticity. Please try again.');
+    })
+    .finally(() => {
+        hideLoading();
+        setButtonLoading(submitBtn, false);
+    });
+}
+
+// Loading states
+function showLoading() {
+    const overlay = document.getElementById('loadingOverlay');
+    if (overlay) {
+        overlay.style.display = 'flex';
+        overlay.setAttribute('aria-hidden', 'false');
+
+        // Animate progress bar
+        const progressBar = document.getElementById('progressBar');
+        if (progressBar) {
+            progressBar.style.width = '0%';
+            setTimeout(() => progressBar.style.width = '100%', 100);
+        }
+    }
+}
+
+function hideLoading() {
+    const overlay = document.getElementById('loadingOverlay');
+    if (overlay) {
+        overlay.style.display = 'none';
+        overlay.setAttribute('aria-hidden', 'true');
+    }
+}
+
+function setButtonLoading(button, isLoading) {
+    const btnText = button.querySelector('.btn-text');
+    const btnLoading = button.querySelector('.btn-loading');
+
+    if (isLoading) {
+        button.disabled = true;
+        button.setAttribute('aria-disabled', 'true');
+        if (btnText) btnText.style.display = 'none';
+        if (btnLoading) btnLoading.style.display = 'inline-flex';
+    } else {
+        button.disabled = false;
+        button.removeAttribute('aria-disabled');
+        if (btnText) btnText.style.display = 'inline-flex';
+        if (btnLoading) btnLoading.style.display = 'none';
+    }
+}
+
+// Chart initialization
+function initializeCharts() {
+    {% if predictions and predictions.elasticity_analysis %}
+    createElasticityChart();
+    createComparisonChart();
+    {% endif %}
+}
+
+{% if predictions and predictions.elasticity_analysis %}
+function createElasticityChart() {
+    const elasticityData = {{ predictions.elasticity_analysis | tojsonfilter }};
+    const ctx = document.getElementById('elasticityChart');
+
+    if (!ctx) return;
+
+    // Destroy existing chart
+    if (elasticityChart) {
+        elasticityChart.destroy();
+    }
+
+    elasticityChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: elasticityData.map(d => `${d.budget_multiplier}x`),
+            datasets: [{
+                label: 'ROI (%)',
+                data: elasticityData.map(d => d.predicted_roi * 100),
+                borderColor: 'var(--primary-color)',
+                backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                borderWidth: 3,
+                tension: 0.4,
+                pointBackgroundColor: 'var(--primary-color)',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 6,
+                pointHoverRadius: 8
+            }, {
+                label: 'Response Rate (%)',
+                data: elasticityData.map(d => d.predicted_response_rate * 100),
+                borderColor: 'var(--accent-green)',
+                backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                borderWidth: 3,
+                tension: 0.4,
+                pointBackgroundColor: 'var(--accent-green)',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 6,
+                pointHoverRadius: 8
+            }, {
+                label: 'Revenue ($)',
+                data: elasticityData.map(d => d.predicted_revenue),
+                borderColor: 'var(--accent-blue)',
+                backgroundColor: 'rgba(23, 162, 184, 0.1)',
+                borderWidth: 3,
+                tension: 0.4,
+                pointBackgroundColor: 'var(--accent-blue)',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 6,
+                pointHoverRadius: 8,
+                yAxisID: 'y1'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false,
+            },
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Budget Elasticity Analysis',
+                    font: {
+                        size: 16,
+                        weight: 'bold'
+                    },
+                    color: 'var(--text-primary)'
+                },
+                legend: {
+                    display: true,
+                    position: 'top',
+                    labels: {
+                        usePointStyle: true,
+                        padding: 20,
+                        color: 'var(--text-primary)'
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    titleColor: '#fff',
+                    bodyColor: '#fff',
+                    borderColor: 'var(--primary-color)',
+                    borderWidth: 1,
+                    callbacks: {
+                        title: function(context) {
+                            const index = context[0].dataIndex;
+                            const budget = elasticityData[index].budget_amount;
+                            return `Budget: $${budget.toLocaleString()}`;
+                        },
+                        label: function(context) {
+                            const label = context.dataset.label;
+                            const value = context.parsed.y;
+
+                            if (label.includes('Revenue')) {
+                                return `${label}: $${value.toLocaleString()}`;
+                            } else {
+                                return `${label}: ${value.toFixed(2)}%`;
+                            }
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Budget Multiplier',
+                        color: 'var(--text-primary)',
+                        font: {
+                            weight: 'bold'
+                        }
+                    },
+                    grid: {
+                        color: 'var(--border-color)'
+                    },
+                    ticks: {
+                        color: 'var(--text-secondary)'
+                    }
+                },
+                y: {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: {
+                        display: true,
+                        text: 'Percentage (%)',
+                        color: 'var(--text-primary)',
+                        font: {
+                            weight: 'bold'
+                        }
+                    },
+                    grid: {
+                        color: 'var(--border-color)'
+                    },
+                    ticks: {
+                        color: 'var(--text-secondary)',
+                        callback: function(value) {
+                            return value.toFixed(1) + '%';
+                        }
+                    }
+                },
+                y1: {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: {
+                        display: true,
+                        text: 'Revenue ($)',
+                        color: 'var(--text-primary)',
+                        font: {
+                            weight: 'bold'
+                        }
+                    },
+                    grid: {
+                        drawOnChartArea: false,
+                    },
+                    ticks: {
+                        color: 'var(--text-secondary)',
+                        callback: function(value) {
+                            return '$' + value.toLocaleString();
+                        }
+                    }
+                }
+            },
+            animation: {
+                duration: 1000,
+                easing: 'easeInOutQuart'
+            }
+        }
+    });
+}
+
+function createComparisonChart() {
+    const elasticityData = {{ predictions.elasticity_analysis | tojsonfilter }};
+    const ctx = document.getElementById('comparisonChart');
+
+    if (!ctx) return;
+
+    // Destroy existing chart
+    if (comparisonChart) {
+        comparisonChart.destroy();
+    }
+
+    comparisonChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: elasticityData.map(d => `${d.budget_multiplier}x ($${Math.round(d.budget_amount)})`),
+            datasets: [{
+                label: 'ROI (%)',
+                data: elasticityData.map(d => d.predicted_roi * 100),
+                backgroundColor: 'var(--primary-color)',
+                borderColor: 'var(--primary-dark)',
+                borderWidth: 1
+            }, {
+                label: 'Response Rate (%)',
+                data: elasticityData.map(d => d.predicted_response_rate * 100),
+                backgroundColor: 'var(--accent-green)',
+                borderColor: '#1e7e34',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Performance Comparison Across Budget Scenarios',
+                    font: {
+                        size: 16,
+                        weight: 'bold'
+                    },
+                    color: 'var(--text-primary)'
+                },
+                legend: {
+                    display: true,
+                    position: 'top',
+                    labels: {
+                        usePointStyle: true,
+                        padding: 20,
+                        color: 'var(--text-primary)'
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    titleColor: '#fff',
+                    bodyColor: '#fff',
+                    borderColor: 'var(--primary-color)',
+                    borderWidth: 1,
+                    callbacks: {
+                        label: function(context) {
+                            return `${context.dataset.label}: ${context.parsed.y.toFixed(2)}%`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Budget Scenario',
+                        color: 'var(--text-primary)',
+                        font: {
+                            weight: 'bold'
+                        }
+                    },
+                    grid: {
+                        color: 'var(--border-color)'
+                    },
+                    ticks: {
+                        color: 'var(--text-secondary)'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Percentage (%)',
+                        color: 'var(--text-primary)',
+                        font: {
+                            weight: 'bold'
+                        }
+                    },
+                    grid: {
+                        color: 'var(--border-color)'
+                    },
+                    ticks: {
+                        color: 'var(--text-secondary)',
+                        callback: function(value) {
+                            return value.toFixed(1) + '%';
+                        }
+                    }
+                }
+            },
+            animation: {
+                duration: 1000,
+                easing: 'easeInOutQuart'
+            }
+        }
+    });
+}
+{% endif %}
+
+// API Testing functionality
+document.getElementById('apiTestBtn')?.addEventListener('click', function() {
+    const form = document.getElementById('elasticityForm');
+    if (!validateForm()) {
+        showErrorToast('Please fill in all required fields before testing the API.');
+        return;
+    }
+
+    const formData = new FormData(form);
+    const requestData = {
+        city: formData.get('city'),
+        sector: formData.get('sector'),
+        bank: formData.get('bank'),
+        campaign_type: formData.get('campaign_type'),
+        budget_allocated: parseFloat(formData.get('budget_allocated')),
+        client_count: parseInt(formData.get('client_count'))
+    };
+
+    document.getElementById('apiRequest').textContent = JSON.stringify(requestData, null, 2);
+
+    // Show loading in modal
+    const modal = new bootstrap.Modal(document.getElementById('apiTestModal'));
+    modal.show();
+
+    document.getElementById('apiResponse').textContent = 'Loading...';
+
+    fetch('/api/predict-elasticity', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('apiResponse').textContent = JSON.stringify(data, null, 2);
+    })
+    .catch(error => {
+        document.getElementById('apiResponse').textContent = JSON.stringify({
+            error: error.message,
+            timestamp: new Date().toISOString()
+        }, null, 2);
+    });
+});
+
+// Retest API functionality
+document.getElementById('retestApi')?.addEventListener('click', function() {
+    document.getElementById('apiTestBtn').click();
+});
+
+// Chart controls
+document.getElementById('downloadChart')?.addEventListener('click', function() {
+    if (elasticityChart) {
+        const link = document.createElement('a');
+        link.download = 'budget-elasticity-chart.png';
+        link.href = elasticityChart.toBase64Image();
+        link.click();
+    }
+});
+
+document.getElementById('fullscreenChart')?.addEventListener('click', function() {
+    const chartContainer = document.querySelector('.chart-container');
+    if (chartContainer.requestFullscreen) {
+        chartContainer.requestFullscreen();
+    }
+});
+
+// Reset form functionality
+document.getElementById('resetBtn')?.addEventListener('click', function() {
+    const form = document.getElementById('elasticityForm');
+    form.reset();
+
+    // Reset sliders
+    document.getElementById('budget_slider').value = 1000;
+    document.getElementById('clients_slider').value = 100;
+
+    // Clear validation states
+    form.querySelectorAll('.is-valid, .is-invalid').forEach(field => {
+        field.classList.remove('is-valid', 'is-invalid');
+    });
+
+    // Remove error messages
+    form.querySelectorAll('.invalid-feedback').forEach(error => {
+        error.remove();
+    });
+
+    showSuccessToast('Form has been reset to default values.');
+});
+
+// Utility functions
+function copyToClipboard(elementId) {
+    const element = document.getElementById(elementId);
+    const text = element.textContent;
+
+    navigator.clipboard.writeText(text).then(() => {
+        showSuccessToast('Copied to clipboard!');
+    }).catch(() => {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showSuccessToast('Copied to clipboard!');
+    });
+}
+
+function showErrorToast(message) {
+    const toast = document.getElementById('errorToast');
+    const toastBody = document.getElementById('errorToastBody');
+
+    if (toast && toastBody) {
+        toastBody.textContent = message;
+        const bsToast = new bootstrap.Toast(toast);
+        bsToast.show();
+    }
+}
+
+function showSuccessToast(message) {
+    const toast = document.getElementById('successToast');
+    const toastBody = document.getElementById('successToastBody');
+
+    if (toast && toastBody) {
+        toastBody.textContent = message;
+        const bsToast = new bootstrap.Toast(toast);
+        bsToast.show();
+    }
+}
+
+function initializeTooltips() {
+    // Initialize Bootstrap tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+}
+
+// Accessibility enhancements
+document.addEventListener('keydown', function(e) {
+    // ESC key closes modals
+    if (e.key === 'Escape') {
+        const openModals = document.querySelectorAll('.modal.show');
+        openModals.forEach(modal => {
+            const bsModal = bootstrap.Modal.getInstance(modal);
+            if (bsModal) bsModal.hide();
+        });
+    }
+
+    // Enter key submits form when focused on form elements
+    if (e.key === 'Enter' && e.target.form && e.target.type !== 'textarea') {
+        e.preventDefault();
+        const submitBtn = e.target.form.querySelector('button[type="submit"]');
+        if (submitBtn && !submitBtn.disabled) {
+            submitBtn.click();
+        }
+    }
+});
+
+// Auto-save form data to localStorage
+function saveFormData() {
+    const form = document.getElementById('elasticityForm');
+    const formData = new FormData(form);
+    const data = {};
+
+    for (let [key, value] of formData.entries()) {
+        data[key] = value;
+    }
+
+    localStorage.setItem('budgetElasticityForm', JSON.stringify(data));
+}
+
+function loadFormData() {
+    const savedData = localStorage.getItem('budgetElasticityForm');
+    if (savedData) {
+        try {
+            const data = JSON.parse(savedData);
+            const form = document.getElementById('elasticityForm');
+
+            Object.keys(data).forEach(key => {
+                const field = form.querySelector(`[name="${key}"]`);
+                if (field) {
+                    field.value = data[key];
+
+                    // Update sliders
+                    if (key === 'budget_allocated') {
+                        const slider = document.getElementById('budget_slider');
+                        if (slider) slider.value = data[key];
+                    } else if (key === 'client_count') {
+                        const slider = document.getElementById('clients_slider');
+                        if (slider) slider.value = data[key];
+                    }
+                }
+            });
+        } catch (e) {
+            console.warn('Failed to load saved form data:', e);
+        }
+    }
+}
+
+// Save form data on input changes
+document.getElementById('elasticityForm')?.addEventListener('input', debounce(saveFormData, 500));
+
+// Debounce utility
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Load saved form data on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadFormData();
+});
+</script>
+{% endblock %}

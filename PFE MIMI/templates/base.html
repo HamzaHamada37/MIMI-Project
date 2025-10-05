@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}MIMI{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=20250922">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -37,11 +37,38 @@
                             Client Analysis
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a href="{{ url_for('ml_marketing') }}" class="nav-link {% if request.endpoint == 'ml_marketing' %}active{% endif %}">
-                            <i class="fas fa-robot"></i>
-                            ML Marketing
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle {% if request.endpoint in ['budget_elasticity', 'budget_optimization', 'scenario_comparison', 'campaign_simulator'] %}active{% endif %}"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-chart-line"></i>
+                            Budget Analytics
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
                         </a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item {% if request.endpoint == 'budget_elasticity' %}active{% endif %}"
+                               href="{{ url_for('budget_elasticity') }}">
+                                <i class="fas fa-analytics"></i>
+                                Elasticity Analysis
+                            </a>
+                            <a class="dropdown-item {% if request.endpoint == 'campaign_simulator' %}active{% endif %}"
+                               href="{{ url_for('campaign_simulator') }}">
+                                <i class="fas fa-bullseye"></i>
+                                Campaign Simulator
+                            </a>
+                            <a class="dropdown-item" href="{{ url_for('budget_elasticity') }}#optimization">
+                                <i class="fas fa-bullseye"></i>
+                                Budget Optimization
+                            </a>
+                            <a class="dropdown-item" href="{{ url_for('budget_elasticity') }}#scenarios">
+                                <i class="fas fa-layer-group"></i>
+                                Scenario Comparison
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/docs/budget_elasticity/">
+                                <i class="fas fa-book"></i>
+                                Documentation
+                            </a>
+                        </div>
                     </li>
                     <li class="nav-item">
                         <a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">
@@ -52,15 +79,43 @@
                 </ul>
                 <div class="nav-user">
                     {% if session.username %}
-                    <span class="user-welcome">
-                        <i class="fas fa-user-circle"></i>
-                        Welcome, {{ session.username }}
-                    </span>
-                    {% endif %}
-                    <a href="{{ url_for('logout') }}" class="logout-btn">
-                        <i class="fas fa-sign-out-alt"></i>
-                        Logout
+                    <div class="user-dropdown">
+                        <a href="#" class="user-toggle" data-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i>
+                            <span class="user-name">{{ session.username }}</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="user-dropdown-menu">
+                            <div class="user-info">
+                                <strong>{{ session.username }}</strong>
+                                <small>{{ session.get('role', 'User') }}</small>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" onclick="window.budgetTutorial?.restartTutorial()">
+                                <i class="fas fa-graduation-cap"></i>
+                                Tutorial
+                            </a>
+                            <a href="/docs/budget_elasticity/" class="dropdown-item">
+                                <i class="fas fa-question-circle"></i>
+                                Help & Docs
+                            </a>
+                            <a href="#" class="dropdown-item" onclick="showUserPreferences()">
+                                <i class="fas fa-cog"></i>
+                                Preferences
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="{{ url_for('logout') }}" class="dropdown-item text-danger">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <a href="{{ url_for('login') }}" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
                     </a>
+                    {% endif %}
                 </div>
                 <div class="hamburger">
                     <span class="bar"></span>
@@ -103,6 +158,192 @@
         </div>
     </footer>
 
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <!-- Production JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=20250922"></script>
+
+    <!-- Bootstrap JS for dropdowns -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Production monitoring (if enabled) -->
+    {% if config.get('PERFORMANCE_MONITORING') %}
+    <script>
+        // Performance monitoring
+        window.addEventListener('load', function() {
+            const startTime = performance.now();
+
+            // Track page load time
+            window.addEventListener('load', function() {
+                const loadTime = performance.now() - startTime;
+
+                // Send metrics to monitoring endpoint
+                fetch('/api/performance/metrics', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        page: window.location.pathname,
+                        load_time: loadTime,
+                        timestamp: new Date().toISOString()
+                    })
+                }).catch(err => console.log('Metrics error:', err));
+            });
+        });
+
+        // User preferences management
+        function showUserPreferences() {
+            // Implementation for user preferences modal
+            alert('User preferences feature coming soon!');
+        }
+
+        // BULLETPROOF Dropdown functionality - Final Version
+        (function() {
+            'use strict';
+
+            let dropdownInitialized = false;
+
+            function initializeDropdowns() {
+                if (dropdownInitialized) return;
+
+                console.log('🔧 Initializing bulletproof dropdown functionality...');
+
+                // Find all dropdown toggles
+                const dropdownToggles = document.querySelectorAll('[data-toggle="dropdown"]');
+                console.log(`Found ${dropdownToggles.length} dropdown toggles`);
+
+                if (dropdownToggles.length === 0) {
+                    console.warn('No dropdown toggles found');
+                    return;
+                }
+
+                dropdownToggles.forEach((toggle, index) => {
+                    console.log(`Setting up dropdown ${index + 1}:`, toggle.textContent.trim());
+
+                    // Remove any existing click handlers
+                    const newToggle = toggle.cloneNode(true);
+                    toggle.parentNode.replaceChild(newToggle, toggle);
+                });
+
+                // Re-select after cloning
+                const freshToggles = document.querySelectorAll('[data-toggle="dropdown"]');
+
+                freshToggles.forEach((toggle) => {
+                    // Primary click handler
+                    toggle.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+
+                        console.log('🎯 Dropdown clicked:', this.textContent.trim());
+
+                        const menu = this.nextElementSibling;
+
+                        if (!menu || !menu.classList.contains('dropdown-menu')) {
+                            console.error('❌ No dropdown menu found');
+                            return;
+                        }
+
+                        console.log('📋 Menu found:', menu);
+
+                        // Close all other dropdowns
+                        document.querySelectorAll('.dropdown-menu.show, .user-dropdown-menu.show').forEach(otherMenu => {
+                            if (otherMenu !== menu) {
+                                otherMenu.classList.remove('show');
+                                const otherToggle = otherMenu.previousElementSibling;
+                                if (otherToggle && otherToggle.hasAttribute('data-toggle')) {
+                                    otherToggle.setAttribute('aria-expanded', 'false');
+                                }
+                            }
+                        });
+
+                        // Toggle current dropdown
+                        const isShowing = menu.classList.contains('show');
+
+                        if (isShowing) {
+                            menu.classList.remove('show');
+                            this.setAttribute('aria-expanded', 'false');
+                            console.log('🔒 Dropdown closed');
+                        } else {
+                            menu.classList.add('show');
+                            this.setAttribute('aria-expanded', 'true');
+                            console.log('🔓 Dropdown opened');
+                        }
+                    }, { passive: false });
+
+                    // Backup handler for touch devices
+                    toggle.addEventListener('touchstart', function(e) {
+                        this.click();
+                    }, { passive: true });
+                });
+
+                // Global click handler
+                document.addEventListener('click', function(e) {
+                    if (!e.target.closest('.nav-item.dropdown') && !e.target.closest('.user-dropdown')) {
+                        const openDropdowns = document.querySelectorAll('.dropdown-menu.show, .user-dropdown-menu.show');
+                        openDropdowns.forEach(menu => {
+                            menu.classList.remove('show');
+                            const toggle = menu.previousElementSibling;
+                            if (toggle && toggle.hasAttribute('data-toggle')) {
+                                toggle.setAttribute('aria-expanded', 'false');
+                            }
+                        });
+                    }
+                }, true);
+
+                // Handle dropdown item clicks
+                document.querySelectorAll('.dropdown-item').forEach(item => {
+                    item.addEventListener('click', function(e) {
+                        console.log('🔗 Dropdown item clicked:', this.textContent.trim());
+                        const menu = this.closest('.dropdown-menu');
+                        if (menu) {
+                            menu.classList.remove('show');
+                            const toggle = menu.previousElementSibling;
+                            if (toggle && toggle.hasAttribute('data-toggle')) {
+                                toggle.setAttribute('aria-expanded', 'false');
+                            }
+                        }
+                    });
+                });
+
+                dropdownInitialized = true;
+                console.log('✅ Bulletproof dropdown functionality initialized');
+            }
+
+            // Multiple initialization attempts
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeDropdowns);
+            } else {
+                initializeDropdowns();
+            }
+
+            // Backup initialization
+            setTimeout(initializeDropdowns, 500);
+            setTimeout(initializeDropdowns, 1000);
+
+        })();
+    </script>
+    {% endif %}
+
+    <!-- Error tracking -->
+    <script>
+        window.addEventListener('error', function(e) {
+            // Log JavaScript errors for monitoring
+            fetch('/api/errors/log', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    message: e.message,
+                    filename: e.filename,
+                    lineno: e.lineno,
+                    colno: e.colno,
+                    stack: e.error ? e.error.stack : null,
+                    url: window.location.href,
+                    timestamp: new Date().toISOString()
+                })
+            }).catch(() => {}); // Silently fail to avoid infinite loops
+        });
+    </script>
 </body>
 </html>

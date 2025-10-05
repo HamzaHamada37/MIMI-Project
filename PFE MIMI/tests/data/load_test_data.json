@@ -1,0 +1,4002 @@
+[
+  {
+    "city": "Agadir",
+    "sector": "Healthcare",
+    "bank": "Attijariwafa",
+    "campaign_type": "Social Media",
+    "budget_allocated": 26015.74917821571,
+    "client_count": 3248
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Telecommunications",
+    "bank": "Attijariwafa",
+    "campaign_type": "Phone",
+    "budget_allocated": 12668.399048715224,
+    "client_count": 7462
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Finance",
+    "bank": "Attijariwafa",
+    "campaign_type": "Online Display",
+    "budget_allocated": 83664.706659519,
+    "client_count": 5125
+  },
+  {
+    "city": "Fes",
+    "sector": "Telecommunications",
+    "bank": "BMCI",
+    "campaign_type": "Social Media",
+    "budget_allocated": 37620.37070730943,
+    "client_count": 10018
+  },
+  {
+    "city": "Fes",
+    "sector": "Education",
+    "bank": "Attijariwafa",
+    "campaign_type": "Radio",
+    "budget_allocated": 48322.26301913592,
+    "client_count": 1577
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Education",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Print",
+    "budget_allocated": 3926.7117134871432,
+    "client_count": 7709
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Finance",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Phone",
+    "budget_allocated": 4678.013712576753,
+    "client_count": 2495
+  },
+  {
+    "city": "Agadir",
+    "sector": "Healthcare",
+    "bank": "SGMB",
+    "campaign_type": "Email",
+    "budget_allocated": 8090.016008387936,
+    "client_count": 8903
+  },
+  {
+    "city": "Fes",
+    "sector": "Manufacturing",
+    "bank": "SGMB",
+    "campaign_type": "Social Media",
+    "budget_allocated": 20035.58705361015,
+    "client_count": 798
+  },
+  {
+    "city": "Oujda",
+    "sector": "Telecommunications",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Phone",
+    "budget_allocated": 14683.065102336976,
+    "client_count": 214
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Technology",
+    "bank": "SGMB",
+    "campaign_type": "TV",
+    "budget_allocated": 58223.55610161859,
+    "client_count": 3488
+  },
+  {
+    "city": "Oujda",
+    "sector": "Energy",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "TV",
+    "budget_allocated": 51214.27040626147,
+    "client_count": 9738
+  },
+  {
+    "city": "Oujda",
+    "sector": "Education",
+    "bank": "BMCI",
+    "campaign_type": "Online Display",
+    "budget_allocated": 15216.754445984892,
+    "client_count": 288
+  },
+  {
+    "city": "Tangier",
+    "sector": "Education",
+    "bank": "BCP",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 66980.56143345061,
+    "client_count": 3762
+  },
+  {
+    "city": "Rabat",
+    "sector": "Telecommunications",
+    "bank": "BMCI",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 27798.61320059964,
+    "client_count": 4249
+  },
+  {
+    "city": "Fes",
+    "sector": "Technology",
+    "bank": "BMCI",
+    "campaign_type": "Email",
+    "budget_allocated": 16546.636130841594,
+    "client_count": 4051
+  },
+  {
+    "city": "Agadir",
+    "sector": "Agriculture",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Phone",
+    "budget_allocated": 42179.48071779,
+    "client_count": 7453
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Tourism",
+    "bank": "CDM",
+    "campaign_type": "Online Display",
+    "budget_allocated": 29705.186611444766,
+    "client_count": 8914
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Finance",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Online Display",
+    "budget_allocated": 24735.7675513882,
+    "client_count": 8093
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Energy",
+    "bank": "Attijariwafa",
+    "campaign_type": "Print",
+    "budget_allocated": 20849.59338741958,
+    "client_count": 5775
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Education",
+    "bank": "Attijariwafa",
+    "campaign_type": "Online Display",
+    "budget_allocated": 57626.52600910473,
+    "client_count": 2877
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Tourism",
+    "bank": "SGMB",
+    "campaign_type": "Phone",
+    "budget_allocated": 48528.89424741362,
+    "client_count": 3649
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Retail",
+    "bank": "BMCE",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 99904.82078223793,
+    "client_count": 3162
+  },
+  {
+    "city": "Tangier",
+    "sector": "Finance",
+    "bank": "BMCE",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 31373.667602023605,
+    "client_count": 6278
+  },
+  {
+    "city": "Meknes",
+    "sector": "Telecommunications",
+    "bank": "BCP",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 99763.85474517656,
+    "client_count": 3317
+  },
+  {
+    "city": "Meknes",
+    "sector": "Technology",
+    "bank": "CIH",
+    "campaign_type": "Phone",
+    "budget_allocated": 64081.31861634161,
+    "client_count": 840
+  },
+  {
+    "city": "Fes",
+    "sector": "Retail",
+    "bank": "SGMB",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 54912.68572011586,
+    "client_count": 2242
+  },
+  {
+    "city": "Oujda",
+    "sector": "Education",
+    "bank": "CDM",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 8385.80148599679,
+    "client_count": 4260
+  },
+  {
+    "city": "Rabat",
+    "sector": "Healthcare",
+    "bank": "BMCI",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 71423.57934386899,
+    "client_count": 3818
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Finance",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 84557.60638737192,
+    "client_count": 4822
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Education",
+    "bank": "CFG Bank",
+    "campaign_type": "Email",
+    "budget_allocated": 62661.115726179596,
+    "client_count": 3496
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Agriculture",
+    "bank": "Attijariwafa",
+    "campaign_type": "Radio",
+    "budget_allocated": 14872.408186642926,
+    "client_count": 772
+  },
+  {
+    "city": "Rabat",
+    "sector": "Retail",
+    "bank": "BCP",
+    "campaign_type": "Phone",
+    "budget_allocated": 70136.29049845028,
+    "client_count": 4038
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Healthcare",
+    "bank": "CIH",
+    "campaign_type": "Phone",
+    "budget_allocated": 48499.50570464277,
+    "client_count": 8800
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Manufacturing",
+    "bank": "CFG Bank",
+    "campaign_type": "Email",
+    "budget_allocated": 84565.72730549372,
+    "client_count": 586
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Manufacturing",
+    "bank": "BCP",
+    "campaign_type": "Online Display",
+    "budget_allocated": 86625.81509141084,
+    "client_count": 4766
+  },
+  {
+    "city": "Agadir",
+    "sector": "Technology",
+    "bank": "BMCE",
+    "campaign_type": "Phone",
+    "budget_allocated": 87632.10370488613,
+    "client_count": 100
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Finance",
+    "bank": "CFG Bank",
+    "campaign_type": "Print",
+    "budget_allocated": 4496.298387837438,
+    "client_count": 6112
+  },
+  {
+    "city": "Meknes",
+    "sector": "Tourism",
+    "bank": "Attijariwafa",
+    "campaign_type": "SMS",
+    "budget_allocated": 37248.3363476212,
+    "client_count": 7718
+  },
+  {
+    "city": "Fes",
+    "sector": "Education",
+    "bank": "SGMB",
+    "campaign_type": "Email",
+    "budget_allocated": 20356.735411202135,
+    "client_count": 6531
+  },
+  {
+    "city": "Oujda",
+    "sector": "Telecommunications",
+    "bank": "BMCI",
+    "campaign_type": "Email",
+    "budget_allocated": 25209.404473884715,
+    "client_count": 3474
+  },
+  {
+    "city": "Meknes",
+    "sector": "Manufacturing",
+    "bank": "CIH",
+    "campaign_type": "Social Media",
+    "budget_allocated": 90314.1378050572,
+    "client_count": 6456
+  },
+  {
+    "city": "Rabat",
+    "sector": "Technology",
+    "bank": "CDM",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 23133.199897484585,
+    "client_count": 1798
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Education",
+    "bank": "BCP",
+    "campaign_type": "TV",
+    "budget_allocated": 37608.47784569324,
+    "client_count": 1690
+  },
+  {
+    "city": "Meknes",
+    "sector": "Energy",
+    "bank": "BMCI",
+    "campaign_type": "SMS",
+    "budget_allocated": 18447.81361932322,
+    "client_count": 3767
+  },
+  {
+    "city": "Tangier",
+    "sector": "Tourism",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Phone",
+    "budget_allocated": 9010.368632293244,
+    "client_count": 5660
+  },
+  {
+    "city": "Rabat",
+    "sector": "Tourism",
+    "bank": "BMCE",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 59130.22533327418,
+    "client_count": 3813
+  },
+  {
+    "city": "Agadir",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "Print",
+    "budget_allocated": 45864.905575009056,
+    "client_count": 5726
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Manufacturing",
+    "bank": "BCP",
+    "campaign_type": "Print",
+    "budget_allocated": 71501.77243481268,
+    "client_count": 5066
+  },
+  {
+    "city": "Rabat",
+    "sector": "Manufacturing",
+    "bank": "SGMB",
+    "campaign_type": "SMS",
+    "budget_allocated": 33028.28702197513,
+    "client_count": 9138
+  },
+  {
+    "city": "Oujda",
+    "sector": "Education",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 69478.80761300221,
+    "client_count": 5497
+  },
+  {
+    "city": "Fes",
+    "sector": "Energy",
+    "bank": "BMCI",
+    "campaign_type": "Social Media",
+    "budget_allocated": 25428.38979767133,
+    "client_count": 3873
+  },
+  {
+    "city": "Tangier",
+    "sector": "Technology",
+    "bank": "BMCI",
+    "campaign_type": "TV",
+    "budget_allocated": 85638.83089764186,
+    "client_count": 6145
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Retail",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Print",
+    "budget_allocated": 71401.21114626325,
+    "client_count": 8636
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Agriculture",
+    "bank": "BMCI",
+    "campaign_type": "Phone",
+    "budget_allocated": 48795.30795032711,
+    "client_count": 8094
+  },
+  {
+    "city": "Rabat",
+    "sector": "Retail",
+    "bank": "BCP",
+    "campaign_type": "Phone",
+    "budget_allocated": 84243.38751913384,
+    "client_count": 3105
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Technology",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Print",
+    "budget_allocated": 30910.691205548894,
+    "client_count": 8995
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Manufacturing",
+    "bank": "CFG Bank",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 2876.0139886579605,
+    "client_count": 8534
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Retail",
+    "bank": "CIH",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 5060.5199276135045,
+    "client_count": 7448
+  },
+  {
+    "city": "Fes",
+    "sector": "Finance",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Email",
+    "budget_allocated": 14523.694637280803,
+    "client_count": 5050
+  },
+  {
+    "city": "Tangier",
+    "sector": "Education",
+    "bank": "CFG Bank",
+    "campaign_type": "Social Media",
+    "budget_allocated": 27289.63344420025,
+    "client_count": 8013
+  },
+  {
+    "city": "Oujda",
+    "sector": "Healthcare",
+    "bank": "BMCI",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 81123.1951464119,
+    "client_count": 5390
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Healthcare",
+    "bank": "Attijariwafa",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 89432.39231915539,
+    "client_count": 5172
+  },
+  {
+    "city": "Oujda",
+    "sector": "Agriculture",
+    "bank": "CDM",
+    "campaign_type": "Phone",
+    "budget_allocated": 48923.6716321724,
+    "client_count": 1486
+  },
+  {
+    "city": "Oujda",
+    "sector": "Finance",
+    "bank": "CFG Bank",
+    "campaign_type": "Radio",
+    "budget_allocated": 54020.30222673954,
+    "client_count": 360
+  },
+  {
+    "city": "Meknes",
+    "sector": "Education",
+    "bank": "CDM",
+    "campaign_type": "Print",
+    "budget_allocated": 84618.21054259171,
+    "client_count": 7376
+  },
+  {
+    "city": "Rabat",
+    "sector": "Education",
+    "bank": "SGMB",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 78859.6375634182,
+    "client_count": 4967
+  },
+  {
+    "city": "Rabat",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "TV",
+    "budget_allocated": 42099.92327557055,
+    "client_count": 9899
+  },
+  {
+    "city": "Oujda",
+    "sector": "Energy",
+    "bank": "Attijariwafa",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 58391.39637663587,
+    "client_count": 7217
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Finance",
+    "bank": "BCP",
+    "campaign_type": "SMS",
+    "budget_allocated": 60991.235460998156,
+    "client_count": 5524
+  },
+  {
+    "city": "Rabat",
+    "sector": "Education",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "TV",
+    "budget_allocated": 14430.43879924151,
+    "client_count": 1887
+  },
+  {
+    "city": "Agadir",
+    "sector": "Energy",
+    "bank": "CFG Bank",
+    "campaign_type": "Email",
+    "budget_allocated": 27292.60170123795,
+    "client_count": 2611
+  },
+  {
+    "city": "Rabat",
+    "sector": "Telecommunications",
+    "bank": "BCP",
+    "campaign_type": "Online Display",
+    "budget_allocated": 70154.50632854759,
+    "client_count": 6274
+  },
+  {
+    "city": "Tangier",
+    "sector": "Finance",
+    "bank": "BMCI",
+    "campaign_type": "TV",
+    "budget_allocated": 56810.16243760278,
+    "client_count": 7611
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Energy",
+    "bank": "Attijariwafa",
+    "campaign_type": "Online Display",
+    "budget_allocated": 12877.26213390382,
+    "client_count": 5141
+  },
+  {
+    "city": "Oujda",
+    "sector": "Telecommunications",
+    "bank": "SGMB",
+    "campaign_type": "TV",
+    "budget_allocated": 5156.501071289665,
+    "client_count": 8557
+  },
+  {
+    "city": "Agadir",
+    "sector": "Agriculture",
+    "bank": "SGMB",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 90936.57426436257,
+    "client_count": 944
+  },
+  {
+    "city": "Tangier",
+    "sector": "Manufacturing",
+    "bank": "CIH",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 20078.355000206586,
+    "client_count": 2006
+  },
+  {
+    "city": "Fes",
+    "sector": "Finance",
+    "bank": "CDM",
+    "campaign_type": "Phone",
+    "budget_allocated": 74627.5632953073,
+    "client_count": 692
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Agriculture",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 17175.39364622292,
+    "client_count": 4141
+  },
+  {
+    "city": "Tangier",
+    "sector": "Tourism",
+    "bank": "BMCI",
+    "campaign_type": "Radio",
+    "budget_allocated": 37519.047124267105,
+    "client_count": 8782
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Agriculture",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Print",
+    "budget_allocated": 53688.494227461444,
+    "client_count": 7916
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Agriculture",
+    "bank": "BMCI",
+    "campaign_type": "Phone",
+    "budget_allocated": 96974.07349788037,
+    "client_count": 3079
+  },
+  {
+    "city": "Oujda",
+    "sector": "Agriculture",
+    "bank": "Attijariwafa",
+    "campaign_type": "Social Media",
+    "budget_allocated": 38554.211606247714,
+    "client_count": 882
+  },
+  {
+    "city": "Tangier",
+    "sector": "Technology",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Email",
+    "budget_allocated": 52715.41223070358,
+    "client_count": 5326
+  },
+  {
+    "city": "Fes",
+    "sector": "Telecommunications",
+    "bank": "Attijariwafa",
+    "campaign_type": "Online Display",
+    "budget_allocated": 90557.11425723377,
+    "client_count": 3295
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Energy",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Email",
+    "budget_allocated": 77145.50512871204,
+    "client_count": 8316
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Retail",
+    "bank": "BMCI",
+    "campaign_type": "SMS",
+    "budget_allocated": 28834.22168130056,
+    "client_count": 5635
+  },
+  {
+    "city": "Meknes",
+    "sector": "Retail",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Social Media",
+    "budget_allocated": 62981.88813976158,
+    "client_count": 8679
+  },
+  {
+    "city": "Rabat",
+    "sector": "Telecommunications",
+    "bank": "CDM",
+    "campaign_type": "Social Media",
+    "budget_allocated": 35013.79454876521,
+    "client_count": 1162
+  },
+  {
+    "city": "Fes",
+    "sector": "Finance",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 59087.8051815773,
+    "client_count": 5936
+  },
+  {
+    "city": "Rabat",
+    "sector": "Telecommunications",
+    "bank": "BCP",
+    "campaign_type": "Social Media",
+    "budget_allocated": 40891.635604374125,
+    "client_count": 7664
+  },
+  {
+    "city": "Meknes",
+    "sector": "Energy",
+    "bank": "CFG Bank",
+    "campaign_type": "Print",
+    "budget_allocated": 56209.088448847506,
+    "client_count": 9783
+  },
+  {
+    "city": "Oujda",
+    "sector": "Telecommunications",
+    "bank": "Credit du Maroc",
+    "campaign_type": "SMS",
+    "budget_allocated": 10023.628539845078,
+    "client_count": 2486
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Healthcare",
+    "bank": "Attijariwafa",
+    "campaign_type": "Phone",
+    "budget_allocated": 30984.415347922735,
+    "client_count": 373
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Energy",
+    "bank": "BMCI",
+    "campaign_type": "Social Media",
+    "budget_allocated": 94677.39009499477,
+    "client_count": 521
+  },
+  {
+    "city": "Agadir",
+    "sector": "Manufacturing",
+    "bank": "SGMB",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 10555.996818661266,
+    "client_count": 5723
+  },
+  {
+    "city": "Fes",
+    "sector": "Tourism",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Email",
+    "budget_allocated": 57915.17828487872,
+    "client_count": 9192
+  },
+  {
+    "city": "Agadir",
+    "sector": "Telecommunications",
+    "bank": "BMCE",
+    "campaign_type": "Online Display",
+    "budget_allocated": 42355.400165708335,
+    "client_count": 7891
+  },
+  {
+    "city": "Meknes",
+    "sector": "Tourism",
+    "bank": "CIH",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 18628.078880183515,
+    "client_count": 4131
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Agriculture",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Social Media",
+    "budget_allocated": 70832.51288697908,
+    "client_count": 5794
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Retail",
+    "bank": "BMCI",
+    "campaign_type": "Online Display",
+    "budget_allocated": 47189.634593947594,
+    "client_count": 8327
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Telecommunications",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Social Media",
+    "budget_allocated": 55864.0274944234,
+    "client_count": 3118
+  },
+  {
+    "city": "Oujda",
+    "sector": "Retail",
+    "bank": "Attijariwafa",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 74167.35355187432,
+    "client_count": 6355
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Retail",
+    "bank": "CIH",
+    "campaign_type": "Radio",
+    "budget_allocated": 33794.931882970486,
+    "client_count": 2101
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Manufacturing",
+    "bank": "CFG Bank",
+    "campaign_type": "SMS",
+    "budget_allocated": 95211.96735267449,
+    "client_count": 5238
+  },
+  {
+    "city": "Oujda",
+    "sector": "Technology",
+    "bank": "BMCI",
+    "campaign_type": "Print",
+    "budget_allocated": 82369.99937072981,
+    "client_count": 1011
+  },
+  {
+    "city": "Fes",
+    "sector": "Telecommunications",
+    "bank": "CFG Bank",
+    "campaign_type": "Radio",
+    "budget_allocated": 48860.89141758951,
+    "client_count": 5166
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "Phone",
+    "budget_allocated": 38395.168553939504,
+    "client_count": 1398
+  },
+  {
+    "city": "Tangier",
+    "sector": "Retail",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "TV",
+    "budget_allocated": 55121.37175494405,
+    "client_count": 1775
+  },
+  {
+    "city": "Meknes",
+    "sector": "Telecommunications",
+    "bank": "CIH",
+    "campaign_type": "Radio",
+    "budget_allocated": 48751.68670878831,
+    "client_count": 4621
+  },
+  {
+    "city": "Fes",
+    "sector": "Manufacturing",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 40387.07629107954,
+    "client_count": 2918
+  },
+  {
+    "city": "Oujda",
+    "sector": "Telecommunications",
+    "bank": "CFG Bank",
+    "campaign_type": "Phone",
+    "budget_allocated": 70295.24269823247,
+    "client_count": 6966
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Education",
+    "bank": "BMCE",
+    "campaign_type": "TV",
+    "budget_allocated": 55430.993526354076,
+    "client_count": 3963
+  },
+  {
+    "city": "Fes",
+    "sector": "Telecommunications",
+    "bank": "Attijariwafa",
+    "campaign_type": "Online Display",
+    "budget_allocated": 66951.9375987939,
+    "client_count": 4045
+  },
+  {
+    "city": "Tangier",
+    "sector": "Retail",
+    "bank": "Attijariwafa",
+    "campaign_type": "Print",
+    "budget_allocated": 12210.118977581296,
+    "client_count": 9129
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Energy",
+    "bank": "CDM",
+    "campaign_type": "Email",
+    "budget_allocated": 75579.24486814883,
+    "client_count": 2084
+  },
+  {
+    "city": "Fes",
+    "sector": "Healthcare",
+    "bank": "BCP",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 40596.689777126696,
+    "client_count": 2738
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Education",
+    "bank": "Attijariwafa",
+    "campaign_type": "Online Display",
+    "budget_allocated": 30059.571857358173,
+    "client_count": 347
+  },
+  {
+    "city": "Tangier",
+    "sector": "Healthcare",
+    "bank": "BMCI",
+    "campaign_type": "Print",
+    "budget_allocated": 75726.61950539103,
+    "client_count": 1882
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Retail",
+    "bank": "CIH",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 67341.81769573681,
+    "client_count": 7653
+  },
+  {
+    "city": "Rabat",
+    "sector": "Retail",
+    "bank": "CFG Bank",
+    "campaign_type": "Radio",
+    "budget_allocated": 62968.67623737196,
+    "client_count": 3006
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Retail",
+    "bank": "CFG Bank",
+    "campaign_type": "Phone",
+    "budget_allocated": 91090.62755972407,
+    "client_count": 1310
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Education",
+    "bank": "Attijariwafa",
+    "campaign_type": "Radio",
+    "budget_allocated": 27364.654866497818,
+    "client_count": 746
+  },
+  {
+    "city": "Tangier",
+    "sector": "Energy",
+    "bank": "BMCE",
+    "campaign_type": "Social Media",
+    "budget_allocated": 94774.29780488888,
+    "client_count": 1121
+  },
+  {
+    "city": "Fes",
+    "sector": "Retail",
+    "bank": "CFG Bank",
+    "campaign_type": "Phone",
+    "budget_allocated": 57122.993692114935,
+    "client_count": 3098
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Technology",
+    "bank": "CFG Bank",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 46172.74919820344,
+    "client_count": 2981
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Telecommunications",
+    "bank": "CFG Bank",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 82334.29722851428,
+    "client_count": 461
+  },
+  {
+    "city": "Fes",
+    "sector": "Tourism",
+    "bank": "BMCI",
+    "campaign_type": "Online Display",
+    "budget_allocated": 14367.214329575017,
+    "client_count": 561
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Energy",
+    "bank": "CDM",
+    "campaign_type": "Email",
+    "budget_allocated": 88578.74352340326,
+    "client_count": 6625
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Tourism",
+    "bank": "CDM",
+    "campaign_type": "TV",
+    "budget_allocated": 65048.922374367736,
+    "client_count": 483
+  },
+  {
+    "city": "Agadir",
+    "sector": "Manufacturing",
+    "bank": "BMCI",
+    "campaign_type": "SMS",
+    "budget_allocated": 39875.19469368922,
+    "client_count": 343
+  },
+  {
+    "city": "Meknes",
+    "sector": "Healthcare",
+    "bank": "SGMB",
+    "campaign_type": "Email",
+    "budget_allocated": 89839.50022627968,
+    "client_count": 828
+  },
+  {
+    "city": "Oujda",
+    "sector": "Manufacturing",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Online Display",
+    "budget_allocated": 77202.66644755512,
+    "client_count": 5686
+  },
+  {
+    "city": "Oujda",
+    "sector": "Energy",
+    "bank": "CIH",
+    "campaign_type": "Print",
+    "budget_allocated": 91098.53779577865,
+    "client_count": 2223
+  },
+  {
+    "city": "Agadir",
+    "sector": "Telecommunications",
+    "bank": "CDM",
+    "campaign_type": "TV",
+    "budget_allocated": 30089.710061635546,
+    "client_count": 2028
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Tourism",
+    "bank": "BMCI",
+    "campaign_type": "Email",
+    "budget_allocated": 43867.028174711806,
+    "client_count": 3370
+  },
+  {
+    "city": "Rabat",
+    "sector": "Healthcare",
+    "bank": "SGMB",
+    "campaign_type": "Online Display",
+    "budget_allocated": 99032.88942761657,
+    "client_count": 3834
+  },
+  {
+    "city": "Fes",
+    "sector": "Tourism",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Phone",
+    "budget_allocated": 21566.18452857179,
+    "client_count": 4486
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Telecommunications",
+    "bank": "BMCI",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 89274.08987674778,
+    "client_count": 5091
+  },
+  {
+    "city": "Rabat",
+    "sector": "Technology",
+    "bank": "CDM",
+    "campaign_type": "Email",
+    "budget_allocated": 53675.71512349482,
+    "client_count": 948
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Technology",
+    "bank": "CFG Bank",
+    "campaign_type": "TV",
+    "budget_allocated": 18459.606537974334,
+    "client_count": 7658
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Agriculture",
+    "bank": "BCP",
+    "campaign_type": "TV",
+    "budget_allocated": 29334.11682301193,
+    "client_count": 5946
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Technology",
+    "bank": "BMCE",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 15070.678396653717,
+    "client_count": 1475
+  },
+  {
+    "city": "Oujda",
+    "sector": "Technology",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "SMS",
+    "budget_allocated": 94601.77328494542,
+    "client_count": 2841
+  },
+  {
+    "city": "Meknes",
+    "sector": "Energy",
+    "bank": "BMCE",
+    "campaign_type": "TV",
+    "budget_allocated": 3469.6493578775853,
+    "client_count": 5389
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Healthcare",
+    "bank": "CFG Bank",
+    "campaign_type": "Online Display",
+    "budget_allocated": 77420.45451758226,
+    "client_count": 1153
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Healthcare",
+    "bank": "SGMB",
+    "campaign_type": "TV",
+    "budget_allocated": 61783.47566614982,
+    "client_count": 3138
+  },
+  {
+    "city": "Meknes",
+    "sector": "Technology",
+    "bank": "SGMB",
+    "campaign_type": "Online Display",
+    "budget_allocated": 29065.459463310886,
+    "client_count": 1867
+  },
+  {
+    "city": "Rabat",
+    "sector": "Finance",
+    "bank": "CDM",
+    "campaign_type": "Radio",
+    "budget_allocated": 14638.319290185029,
+    "client_count": 972
+  },
+  {
+    "city": "Agadir",
+    "sector": "Tourism",
+    "bank": "CIH",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 31011.102934462586,
+    "client_count": 7939
+  },
+  {
+    "city": "Meknes",
+    "sector": "Retail",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Phone",
+    "budget_allocated": 91805.73109112344,
+    "client_count": 9516
+  },
+  {
+    "city": "Meknes",
+    "sector": "Healthcare",
+    "bank": "SGMB",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 80120.18913371816,
+    "client_count": 413
+  },
+  {
+    "city": "Oujda",
+    "sector": "Finance",
+    "bank": "BMCE",
+    "campaign_type": "Phone",
+    "budget_allocated": 70734.4337349754,
+    "client_count": 6907
+  },
+  {
+    "city": "Fes",
+    "sector": "Tourism",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 45005.817333319836,
+    "client_count": 169
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Energy",
+    "bank": "BMCI",
+    "campaign_type": "Phone",
+    "budget_allocated": 98327.04878200882,
+    "client_count": 6925
+  },
+  {
+    "city": "Oujda",
+    "sector": "Tourism",
+    "bank": "CIH",
+    "campaign_type": "Online Display",
+    "budget_allocated": 16118.628347038617,
+    "client_count": 2647
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Agriculture",
+    "bank": "CIH",
+    "campaign_type": "Social Media",
+    "budget_allocated": 2595.0163979520757,
+    "client_count": 5814
+  },
+  {
+    "city": "Fes",
+    "sector": "Finance",
+    "bank": "BMCE",
+    "campaign_type": "Radio",
+    "budget_allocated": 56855.3559464969,
+    "client_count": 5507
+  },
+  {
+    "city": "Meknes",
+    "sector": "Healthcare",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 52210.365837279154,
+    "client_count": 3282
+  },
+  {
+    "city": "Rabat",
+    "sector": "Energy",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Radio",
+    "budget_allocated": 18235.943743477863,
+    "client_count": 9746
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Retail",
+    "bank": "BMCI",
+    "campaign_type": "Social Media",
+    "budget_allocated": 23722.516352911953,
+    "client_count": 9815
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Retail",
+    "bank": "BMCI",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 41878.23656226224,
+    "client_count": 4884
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Telecommunications",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 18060.384596722753,
+    "client_count": 4741
+  },
+  {
+    "city": "Rabat",
+    "sector": "Education",
+    "bank": "CDM",
+    "campaign_type": "TV",
+    "budget_allocated": 49379.18856037523,
+    "client_count": 6400
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Technology",
+    "bank": "SGMB",
+    "campaign_type": "SMS",
+    "budget_allocated": 49860.695906873414,
+    "client_count": 3016
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Telecommunications",
+    "bank": "SGMB",
+    "campaign_type": "Radio",
+    "budget_allocated": 2204.326306006313,
+    "client_count": 696
+  },
+  {
+    "city": "Fes",
+    "sector": "Finance",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Radio",
+    "budget_allocated": 33071.562573555515,
+    "client_count": 1476
+  },
+  {
+    "city": "Rabat",
+    "sector": "Energy",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Radio",
+    "budget_allocated": 19181.35806879666,
+    "client_count": 8842
+  },
+  {
+    "city": "Tangier",
+    "sector": "Energy",
+    "bank": "CFG Bank",
+    "campaign_type": "Social Media",
+    "budget_allocated": 55980.30165419054,
+    "client_count": 2107
+  },
+  {
+    "city": "Agadir",
+    "sector": "Telecommunications",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Online Display",
+    "budget_allocated": 10071.836321920891,
+    "client_count": 5404
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Tourism",
+    "bank": "SGMB",
+    "campaign_type": "SMS",
+    "budget_allocated": 99758.60604967491,
+    "client_count": 7645
+  },
+  {
+    "city": "Agadir",
+    "sector": "Retail",
+    "bank": "CIH",
+    "campaign_type": "Phone",
+    "budget_allocated": 85079.89720374899,
+    "client_count": 910
+  },
+  {
+    "city": "Agadir",
+    "sector": "Agriculture",
+    "bank": "BMCI",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 37228.796534253735,
+    "client_count": 4151
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Agriculture",
+    "bank": "BMCE",
+    "campaign_type": "TV",
+    "budget_allocated": 36668.575360053,
+    "client_count": 3753
+  },
+  {
+    "city": "Oujda",
+    "sector": "Retail",
+    "bank": "BMCE",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 69157.26097641015,
+    "client_count": 8320
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Technology",
+    "bank": "CIH",
+    "campaign_type": "SMS",
+    "budget_allocated": 83268.53481634695,
+    "client_count": 6435
+  },
+  {
+    "city": "Fes",
+    "sector": "Agriculture",
+    "bank": "SGMB",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 19976.792932259897,
+    "client_count": 6742
+  },
+  {
+    "city": "Rabat",
+    "sector": "Energy",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 75838.89432291794,
+    "client_count": 5619
+  },
+  {
+    "city": "Fes",
+    "sector": "Finance",
+    "bank": "Attijariwafa",
+    "campaign_type": "Email",
+    "budget_allocated": 92011.29406101975,
+    "client_count": 5042
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Finance",
+    "bank": "BMCE",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 27220.956221864224,
+    "client_count": 9788
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Finance",
+    "bank": "BMCE",
+    "campaign_type": "Online Display",
+    "budget_allocated": 93136.54964696476,
+    "client_count": 3292
+  },
+  {
+    "city": "Oujda",
+    "sector": "Manufacturing",
+    "bank": "CIH",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 92300.91455423007,
+    "client_count": 5770
+  },
+  {
+    "city": "Rabat",
+    "sector": "Finance",
+    "bank": "BMCE",
+    "campaign_type": "Online Display",
+    "budget_allocated": 30979.075271453486,
+    "client_count": 3659
+  },
+  {
+    "city": "Tangier",
+    "sector": "Technology",
+    "bank": "CIH",
+    "campaign_type": "Online Display",
+    "budget_allocated": 34078.62629362311,
+    "client_count": 8835
+  },
+  {
+    "city": "Rabat",
+    "sector": "Healthcare",
+    "bank": "BCP",
+    "campaign_type": "Phone",
+    "budget_allocated": 86724.35601626104,
+    "client_count": 8053
+  },
+  {
+    "city": "Agadir",
+    "sector": "Tourism",
+    "bank": "BMCI",
+    "campaign_type": "TV",
+    "budget_allocated": 99633.39014797803,
+    "client_count": 7796
+  },
+  {
+    "city": "Agadir",
+    "sector": "Agriculture",
+    "bank": "CFG Bank",
+    "campaign_type": "Social Media",
+    "budget_allocated": 58693.434734689596,
+    "client_count": 517
+  },
+  {
+    "city": "Fes",
+    "sector": "Education",
+    "bank": "BMCE",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 7939.946271054343,
+    "client_count": 4499
+  },
+  {
+    "city": "Oujda",
+    "sector": "Education",
+    "bank": "BCP",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 55480.451736010094,
+    "client_count": 6725
+  },
+  {
+    "city": "Rabat",
+    "sector": "Healthcare",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Online Display",
+    "budget_allocated": 21583.337528926044,
+    "client_count": 7803
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Energy",
+    "bank": "BMCI",
+    "campaign_type": "Print",
+    "budget_allocated": 15406.467052606751,
+    "client_count": 6742
+  },
+  {
+    "city": "Agadir",
+    "sector": "Education",
+    "bank": "Attijariwafa",
+    "campaign_type": "TV",
+    "budget_allocated": 31361.805599659074,
+    "client_count": 7061
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Agriculture",
+    "bank": "BCP",
+    "campaign_type": "Phone",
+    "budget_allocated": 56341.532615626835,
+    "client_count": 8671
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Finance",
+    "bank": "CFG Bank",
+    "campaign_type": "Social Media",
+    "budget_allocated": 35929.297322758866,
+    "client_count": 4229
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Tourism",
+    "bank": "BMCE",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 90439.89782025784,
+    "client_count": 3547
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Technology",
+    "bank": "CIH",
+    "campaign_type": "Radio",
+    "budget_allocated": 66365.59171315494,
+    "client_count": 5258
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Technology",
+    "bank": "BCP",
+    "campaign_type": "Social Media",
+    "budget_allocated": 3110.279432316567,
+    "client_count": 3128
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Telecommunications",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "SMS",
+    "budget_allocated": 67387.03135684287,
+    "client_count": 7954
+  },
+  {
+    "city": "Agadir",
+    "sector": "Tourism",
+    "bank": "CDM",
+    "campaign_type": "Phone",
+    "budget_allocated": 2129.6782319104905,
+    "client_count": 8422
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Retail",
+    "bank": "BMCE",
+    "campaign_type": "Social Media",
+    "budget_allocated": 62236.62266575616,
+    "client_count": 4507
+  },
+  {
+    "city": "Rabat",
+    "sector": "Manufacturing",
+    "bank": "SGMB",
+    "campaign_type": "Email",
+    "budget_allocated": 78254.17867652937,
+    "client_count": 5482
+  },
+  {
+    "city": "Meknes",
+    "sector": "Agriculture",
+    "bank": "SGMB",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 20495.497163274533,
+    "client_count": 6624
+  },
+  {
+    "city": "Rabat",
+    "sector": "Technology",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 92458.27776105757,
+    "client_count": 598
+  },
+  {
+    "city": "Meknes",
+    "sector": "Finance",
+    "bank": "CFG Bank",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 14209.067719987876,
+    "client_count": 7961
+  },
+  {
+    "city": "Meknes",
+    "sector": "Agriculture",
+    "bank": "Attijariwafa",
+    "campaign_type": "Print",
+    "budget_allocated": 84802.41686406708,
+    "client_count": 7753
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Finance",
+    "bank": "CDM",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 84453.32201740704,
+    "client_count": 3664
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Telecommunications",
+    "bank": "CIH",
+    "campaign_type": "Social Media",
+    "budget_allocated": 3332.1613660199764,
+    "client_count": 5790
+  },
+  {
+    "city": "Tangier",
+    "sector": "Energy",
+    "bank": "CIH",
+    "campaign_type": "Email",
+    "budget_allocated": 57615.96595743058,
+    "client_count": 9350
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Technology",
+    "bank": "BCP",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 29229.22829898451,
+    "client_count": 3061
+  },
+  {
+    "city": "Meknes",
+    "sector": "Technology",
+    "bank": "SGMB",
+    "campaign_type": "Social Media",
+    "budget_allocated": 69221.46393720627,
+    "client_count": 4881
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Manufacturing",
+    "bank": "CIH",
+    "campaign_type": "Email",
+    "budget_allocated": 32080.2395626385,
+    "client_count": 9110
+  },
+  {
+    "city": "Meknes",
+    "sector": "Telecommunications",
+    "bank": "BMCE",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 6816.722505856399,
+    "client_count": 9206
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Tourism",
+    "bank": "CIH",
+    "campaign_type": "Phone",
+    "budget_allocated": 2978.5483453994407,
+    "client_count": 6910
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Manufacturing",
+    "bank": "SGMB",
+    "campaign_type": "Phone",
+    "budget_allocated": 64511.46585831077,
+    "client_count": 7330
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Manufacturing",
+    "bank": "Attijariwafa",
+    "campaign_type": "Phone",
+    "budget_allocated": 24522.92581227065,
+    "client_count": 740
+  },
+  {
+    "city": "Fes",
+    "sector": "Healthcare",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "TV",
+    "budget_allocated": 2863.2390880026064,
+    "client_count": 1858
+  },
+  {
+    "city": "Tangier",
+    "sector": "Retail",
+    "bank": "BCP",
+    "campaign_type": "Phone",
+    "budget_allocated": 69820.17556079756,
+    "client_count": 2074
+  },
+  {
+    "city": "Tangier",
+    "sector": "Healthcare",
+    "bank": "Attijariwafa",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 35629.47519808962,
+    "client_count": 3429
+  },
+  {
+    "city": "Agadir",
+    "sector": "Energy",
+    "bank": "BMCE",
+    "campaign_type": "Online Display",
+    "budget_allocated": 71686.42578722358,
+    "client_count": 1798
+  },
+  {
+    "city": "Fes",
+    "sector": "Retail",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Phone",
+    "budget_allocated": 72313.79887225063,
+    "client_count": 6928
+  },
+  {
+    "city": "Fes",
+    "sector": "Tourism",
+    "bank": "Attijariwafa",
+    "campaign_type": "TV",
+    "budget_allocated": 28855.62991379481,
+    "client_count": 3885
+  },
+  {
+    "city": "Rabat",
+    "sector": "Retail",
+    "bank": "CDM",
+    "campaign_type": "Phone",
+    "budget_allocated": 4065.269559076079,
+    "client_count": 8035
+  },
+  {
+    "city": "Agadir",
+    "sector": "Manufacturing",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 39824.077880952354,
+    "client_count": 8876
+  },
+  {
+    "city": "Rabat",
+    "sector": "Retail",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "SMS",
+    "budget_allocated": 99097.53240002024,
+    "client_count": 3859
+  },
+  {
+    "city": "Fes",
+    "sector": "Healthcare",
+    "bank": "CFG Bank",
+    "campaign_type": "Social Media",
+    "budget_allocated": 19858.01487353165,
+    "client_count": 2460
+  },
+  {
+    "city": "Oujda",
+    "sector": "Technology",
+    "bank": "BMCI",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 59718.21050920131,
+    "client_count": 913
+  },
+  {
+    "city": "Meknes",
+    "sector": "Manufacturing",
+    "bank": "Attijariwafa",
+    "campaign_type": "TV",
+    "budget_allocated": 81561.77937971675,
+    "client_count": 6948
+  },
+  {
+    "city": "Fes",
+    "sector": "Telecommunications",
+    "bank": "CIH",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 47255.86435374937,
+    "client_count": 9994
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Healthcare",
+    "bank": "CIH",
+    "campaign_type": "Print",
+    "budget_allocated": 43612.6770292917,
+    "client_count": 4426
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Education",
+    "bank": "BMCI",
+    "campaign_type": "Email",
+    "budget_allocated": 66284.826723717,
+    "client_count": 554
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Healthcare",
+    "bank": "SGMB",
+    "campaign_type": "Online Display",
+    "budget_allocated": 75521.9185783494,
+    "client_count": 9481
+  },
+  {
+    "city": "Tangier",
+    "sector": "Finance",
+    "bank": "CIH",
+    "campaign_type": "SMS",
+    "budget_allocated": 8395.595694075682,
+    "client_count": 4523
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Energy",
+    "bank": "CIH",
+    "campaign_type": "TV",
+    "budget_allocated": 55593.96811022269,
+    "client_count": 1448
+  },
+  {
+    "city": "Agadir",
+    "sector": "Education",
+    "bank": "BMCE",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 92451.83204296426,
+    "client_count": 8432
+  },
+  {
+    "city": "Agadir",
+    "sector": "Energy",
+    "bank": "BMCE",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 8491.020548966762,
+    "client_count": 432
+  },
+  {
+    "city": "Agadir",
+    "sector": "Agriculture",
+    "bank": "Credit du Maroc",
+    "campaign_type": "SMS",
+    "budget_allocated": 38781.94042162365,
+    "client_count": 2599
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Agriculture",
+    "bank": "BCP",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 79676.50114716959,
+    "client_count": 1113
+  },
+  {
+    "city": "Agadir",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "SMS",
+    "budget_allocated": 9644.350659808646,
+    "client_count": 2841
+  },
+  {
+    "city": "Rabat",
+    "sector": "Retail",
+    "bank": "BCP",
+    "campaign_type": "Radio",
+    "budget_allocated": 11308.903047790222,
+    "client_count": 1112
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Technology",
+    "bank": "BMCE",
+    "campaign_type": "Online Display",
+    "budget_allocated": 15450.317969786985,
+    "client_count": 8730
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Finance",
+    "bank": "Credit du Maroc",
+    "campaign_type": "SMS",
+    "budget_allocated": 24444.791767077142,
+    "client_count": 9066
+  },
+  {
+    "city": "Agadir",
+    "sector": "Technology",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Print",
+    "budget_allocated": 96234.97876113724,
+    "client_count": 8105
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Manufacturing",
+    "bank": "SGMB",
+    "campaign_type": "Email",
+    "budget_allocated": 45558.85606325626,
+    "client_count": 5083
+  },
+  {
+    "city": "Meknes",
+    "sector": "Tourism",
+    "bank": "CFG Bank",
+    "campaign_type": "TV",
+    "budget_allocated": 7579.50023890989,
+    "client_count": 1723
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Education",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "SMS",
+    "budget_allocated": 45724.47582418852,
+    "client_count": 9907
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Energy",
+    "bank": "SGMB",
+    "campaign_type": "Online Display",
+    "budget_allocated": 7436.496126229131,
+    "client_count": 7291
+  },
+  {
+    "city": "Oujda",
+    "sector": "Manufacturing",
+    "bank": "BMCE",
+    "campaign_type": "Online Display",
+    "budget_allocated": 86696.33154751446,
+    "client_count": 923
+  },
+  {
+    "city": "Meknes",
+    "sector": "Agriculture",
+    "bank": "CIH",
+    "campaign_type": "TV",
+    "budget_allocated": 68682.16675195232,
+    "client_count": 5442
+  },
+  {
+    "city": "Tangier",
+    "sector": "Telecommunications",
+    "bank": "CFG Bank",
+    "campaign_type": "Phone",
+    "budget_allocated": 98799.68559740197,
+    "client_count": 8220
+  },
+  {
+    "city": "Meknes",
+    "sector": "Tourism",
+    "bank": "BCP",
+    "campaign_type": "Print",
+    "budget_allocated": 67484.71040360826,
+    "client_count": 712
+  },
+  {
+    "city": "Oujda",
+    "sector": "Tourism",
+    "bank": "CFG Bank",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 46285.90635347527,
+    "client_count": 6782
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Technology",
+    "bank": "CDM",
+    "campaign_type": "Print",
+    "budget_allocated": 15399.36905314945,
+    "client_count": 3291
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Energy",
+    "bank": "SGMB",
+    "campaign_type": "Radio",
+    "budget_allocated": 86617.05459785838,
+    "client_count": 3830
+  },
+  {
+    "city": "Agadir",
+    "sector": "Energy",
+    "bank": "CDM",
+    "campaign_type": "Radio",
+    "budget_allocated": 66438.628925304,
+    "client_count": 3674
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Manufacturing",
+    "bank": "CFG Bank",
+    "campaign_type": "Email",
+    "budget_allocated": 92252.7587276625,
+    "client_count": 6165
+  },
+  {
+    "city": "Oujda",
+    "sector": "Education",
+    "bank": "SGMB",
+    "campaign_type": "Online Display",
+    "budget_allocated": 38121.331268878974,
+    "client_count": 758
+  },
+  {
+    "city": "Agadir",
+    "sector": "Tourism",
+    "bank": "Attijariwafa",
+    "campaign_type": "Phone",
+    "budget_allocated": 53542.03862739226,
+    "client_count": 8706
+  },
+  {
+    "city": "Rabat",
+    "sector": "Healthcare",
+    "bank": "BMCI",
+    "campaign_type": "Radio",
+    "budget_allocated": 20681.16531887022,
+    "client_count": 3801
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Energy",
+    "bank": "Attijariwafa",
+    "campaign_type": "Radio",
+    "budget_allocated": 60089.96800953948,
+    "client_count": 8174
+  },
+  {
+    "city": "Fes",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 59160.24408384849,
+    "client_count": 3591
+  },
+  {
+    "city": "Meknes",
+    "sector": "Technology",
+    "bank": "BCP",
+    "campaign_type": "Email",
+    "budget_allocated": 55014.48815806554,
+    "client_count": 9795
+  },
+  {
+    "city": "Agadir",
+    "sector": "Energy",
+    "bank": "SGMB",
+    "campaign_type": "TV",
+    "budget_allocated": 35034.35947484627,
+    "client_count": 5621
+  },
+  {
+    "city": "Meknes",
+    "sector": "Manufacturing",
+    "bank": "CFG Bank",
+    "campaign_type": "Radio",
+    "budget_allocated": 72732.27381932465,
+    "client_count": 2350
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Education",
+    "bank": "BMCI",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 52212.164273623115,
+    "client_count": 5399
+  },
+  {
+    "city": "Meknes",
+    "sector": "Agriculture",
+    "bank": "Credit du Maroc",
+    "campaign_type": "TV",
+    "budget_allocated": 52712.53424014068,
+    "client_count": 5215
+  },
+  {
+    "city": "Rabat",
+    "sector": "Energy",
+    "bank": "Attijariwafa",
+    "campaign_type": "TV",
+    "budget_allocated": 74022.74221184502,
+    "client_count": 9120
+  },
+  {
+    "city": "Fes",
+    "sector": "Technology",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Online Display",
+    "budget_allocated": 96933.60941532851,
+    "client_count": 225
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Energy",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Email",
+    "budget_allocated": 78395.81497063652,
+    "client_count": 2108
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Technology",
+    "bank": "Attijariwafa",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 31751.110179924504,
+    "client_count": 3220
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Manufacturing",
+    "bank": "Attijariwafa",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 78475.98152565002,
+    "client_count": 449
+  },
+  {
+    "city": "Oujda",
+    "sector": "Manufacturing",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Social Media",
+    "budget_allocated": 37979.692033710286,
+    "client_count": 9169
+  },
+  {
+    "city": "Oujda",
+    "sector": "Manufacturing",
+    "bank": "Attijariwafa",
+    "campaign_type": "TV",
+    "budget_allocated": 34616.919974423276,
+    "client_count": 9916
+  },
+  {
+    "city": "Fes",
+    "sector": "Telecommunications",
+    "bank": "CIH",
+    "campaign_type": "Phone",
+    "budget_allocated": 73349.8920750962,
+    "client_count": 9604
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Agriculture",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Radio",
+    "budget_allocated": 5294.837925359337,
+    "client_count": 3522
+  },
+  {
+    "city": "Rabat",
+    "sector": "Telecommunications",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Print",
+    "budget_allocated": 30345.350593735184,
+    "client_count": 3084
+  },
+  {
+    "city": "Agadir",
+    "sector": "Finance",
+    "bank": "CIH",
+    "campaign_type": "Online Display",
+    "budget_allocated": 28024.70929757623,
+    "client_count": 132
+  },
+  {
+    "city": "Rabat",
+    "sector": "Healthcare",
+    "bank": "CIH",
+    "campaign_type": "Email",
+    "budget_allocated": 17901.759833421864,
+    "client_count": 9751
+  },
+  {
+    "city": "Tangier",
+    "sector": "Agriculture",
+    "bank": "CDM",
+    "campaign_type": "Email",
+    "budget_allocated": 48907.87981266177,
+    "client_count": 7851
+  },
+  {
+    "city": "Meknes",
+    "sector": "Manufacturing",
+    "bank": "BMCE",
+    "campaign_type": "TV",
+    "budget_allocated": 19491.068695908572,
+    "client_count": 3126
+  },
+  {
+    "city": "Tangier",
+    "sector": "Agriculture",
+    "bank": "Attijariwafa",
+    "campaign_type": "Phone",
+    "budget_allocated": 45755.290581538145,
+    "client_count": 5643
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Education",
+    "bank": "CDM",
+    "campaign_type": "SMS",
+    "budget_allocated": 45175.27569245212,
+    "client_count": 8453
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Agriculture",
+    "bank": "SGMB",
+    "campaign_type": "Online Display",
+    "budget_allocated": 15933.978996315424,
+    "client_count": 996
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Healthcare",
+    "bank": "BMCI",
+    "campaign_type": "Phone",
+    "budget_allocated": 96981.00374050572,
+    "client_count": 7599
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Education",
+    "bank": "Credit du Maroc",
+    "campaign_type": "SMS",
+    "budget_allocated": 87216.92315147896,
+    "client_count": 4956
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Education",
+    "bank": "SGMB",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 58972.46190075107,
+    "client_count": 1631
+  },
+  {
+    "city": "Oujda",
+    "sector": "Finance",
+    "bank": "Credit du Maroc",
+    "campaign_type": "SMS",
+    "budget_allocated": 8791.478025868739,
+    "client_count": 6794
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Technology",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Phone",
+    "budget_allocated": 12750.974750721642,
+    "client_count": 2850
+  },
+  {
+    "city": "Tangier",
+    "sector": "Agriculture",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "TV",
+    "budget_allocated": 5749.198099603039,
+    "client_count": 7091
+  },
+  {
+    "city": "Tangier",
+    "sector": "Healthcare",
+    "bank": "Attijariwafa",
+    "campaign_type": "TV",
+    "budget_allocated": 1487.2361587045712,
+    "client_count": 496
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Manufacturing",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 1495.1738500877343,
+    "client_count": 4158
+  },
+  {
+    "city": "Oujda",
+    "sector": "Energy",
+    "bank": "Attijariwafa",
+    "campaign_type": "Radio",
+    "budget_allocated": 63411.25145244923,
+    "client_count": 9085
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Education",
+    "bank": "BCP",
+    "campaign_type": "Online Display",
+    "budget_allocated": 20027.065440662067,
+    "client_count": 9217
+  },
+  {
+    "city": "Oujda",
+    "sector": "Agriculture",
+    "bank": "Attijariwafa",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 50469.316501269095,
+    "client_count": 6824
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Technology",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 91959.76725810113,
+    "client_count": 1616
+  },
+  {
+    "city": "Tangier",
+    "sector": "Agriculture",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 67016.46972150354,
+    "client_count": 1318
+  },
+  {
+    "city": "Rabat",
+    "sector": "Education",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Print",
+    "budget_allocated": 68187.24289320498,
+    "client_count": 9428
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Manufacturing",
+    "bank": "SGMB",
+    "campaign_type": "Email",
+    "budget_allocated": 72341.59454195034,
+    "client_count": 1867
+  },
+  {
+    "city": "Fes",
+    "sector": "Energy",
+    "bank": "BMCI",
+    "campaign_type": "Social Media",
+    "budget_allocated": 62535.65180087717,
+    "client_count": 5306
+  },
+  {
+    "city": "Agadir",
+    "sector": "Telecommunications",
+    "bank": "CIH",
+    "campaign_type": "Email",
+    "budget_allocated": 46331.656899111615,
+    "client_count": 8679
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Manufacturing",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Email",
+    "budget_allocated": 49625.17184788373,
+    "client_count": 8771
+  },
+  {
+    "city": "Meknes",
+    "sector": "Agriculture",
+    "bank": "BMCI",
+    "campaign_type": "TV",
+    "budget_allocated": 65434.189974834815,
+    "client_count": 4256
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Energy",
+    "bank": "BMCI",
+    "campaign_type": "Radio",
+    "budget_allocated": 48072.655372093825,
+    "client_count": 3194
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Retail",
+    "bank": "CIH",
+    "campaign_type": "SMS",
+    "budget_allocated": 99459.43598141352,
+    "client_count": 4338
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Retail",
+    "bank": "SGMB",
+    "campaign_type": "Print",
+    "budget_allocated": 85269.88875194186,
+    "client_count": 7530
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Telecommunications",
+    "bank": "CFG Bank",
+    "campaign_type": "Radio",
+    "budget_allocated": 63495.617496164465,
+    "client_count": 4782
+  },
+  {
+    "city": "Meknes",
+    "sector": "Energy",
+    "bank": "CIH",
+    "campaign_type": "Phone",
+    "budget_allocated": 76573.12629637329,
+    "client_count": 3517
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Education",
+    "bank": "CDM",
+    "campaign_type": "Print",
+    "budget_allocated": 48507.96156097652,
+    "client_count": 4693
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Healthcare",
+    "bank": "SGMB",
+    "campaign_type": "Online Display",
+    "budget_allocated": 37949.46765845796,
+    "client_count": 8320
+  },
+  {
+    "city": "Rabat",
+    "sector": "Education",
+    "bank": "BMCE",
+    "campaign_type": "Social Media",
+    "budget_allocated": 20474.053653143044,
+    "client_count": 4052
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Finance",
+    "bank": "CIH",
+    "campaign_type": "Phone",
+    "budget_allocated": 17239.13954325991,
+    "client_count": 9754
+  },
+  {
+    "city": "Tangier",
+    "sector": "Education",
+    "bank": "Attijariwafa",
+    "campaign_type": "Radio",
+    "budget_allocated": 47931.1121738534,
+    "client_count": 2587
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Tourism",
+    "bank": "BMCE",
+    "campaign_type": "Social Media",
+    "budget_allocated": 33310.36320645585,
+    "client_count": 3933
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Healthcare",
+    "bank": "SGMB",
+    "campaign_type": "TV",
+    "budget_allocated": 87422.68885387573,
+    "client_count": 3215
+  },
+  {
+    "city": "Fes",
+    "sector": "Agriculture",
+    "bank": "Attijariwafa",
+    "campaign_type": "Social Media",
+    "budget_allocated": 1208.0863233132613,
+    "client_count": 4862
+  },
+  {
+    "city": "Meknes",
+    "sector": "Tourism",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Email",
+    "budget_allocated": 37932.55866662802,
+    "client_count": 962
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Technology",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Email",
+    "budget_allocated": 81523.85366308999,
+    "client_count": 3842
+  },
+  {
+    "city": "Oujda",
+    "sector": "Technology",
+    "bank": "SGMB",
+    "campaign_type": "Email",
+    "budget_allocated": 20832.338927378798,
+    "client_count": 9233
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Agriculture",
+    "bank": "SGMB",
+    "campaign_type": "Radio",
+    "budget_allocated": 17337.106370274276,
+    "client_count": 5128
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Technology",
+    "bank": "BMCI",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 98020.87984989899,
+    "client_count": 6629
+  },
+  {
+    "city": "Oujda",
+    "sector": "Energy",
+    "bank": "Attijariwafa",
+    "campaign_type": "TV",
+    "budget_allocated": 55115.59467979632,
+    "client_count": 1734
+  },
+  {
+    "city": "Tangier",
+    "sector": "Tourism",
+    "bank": "BCP",
+    "campaign_type": "Online Display",
+    "budget_allocated": 56574.93393084116,
+    "client_count": 7384
+  },
+  {
+    "city": "Meknes",
+    "sector": "Healthcare",
+    "bank": "Attijariwafa",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 28927.501894332407,
+    "client_count": 9404
+  },
+  {
+    "city": "Rabat",
+    "sector": "Healthcare",
+    "bank": "CFG Bank",
+    "campaign_type": "Phone",
+    "budget_allocated": 6314.687371265641,
+    "client_count": 7369
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Healthcare",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "SMS",
+    "budget_allocated": 53877.13687976489,
+    "client_count": 5711
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Healthcare",
+    "bank": "CFG Bank",
+    "campaign_type": "SMS",
+    "budget_allocated": 97359.91231276793,
+    "client_count": 1296
+  },
+  {
+    "city": "Rabat",
+    "sector": "Agriculture",
+    "bank": "CDM",
+    "campaign_type": "Email",
+    "budget_allocated": 80568.53257136542,
+    "client_count": 6778
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Energy",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Online Display",
+    "budget_allocated": 73447.58461752586,
+    "client_count": 2194
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Manufacturing",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "TV",
+    "budget_allocated": 75669.48288887017,
+    "client_count": 8115
+  },
+  {
+    "city": "Oujda",
+    "sector": "Education",
+    "bank": "BMCI",
+    "campaign_type": "Online Display",
+    "budget_allocated": 22914.653973185825,
+    "client_count": 4645
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Finance",
+    "bank": "BMCE",
+    "campaign_type": "Radio",
+    "budget_allocated": 56528.93039240269,
+    "client_count": 5549
+  },
+  {
+    "city": "Agadir",
+    "sector": "Healthcare",
+    "bank": "CIH",
+    "campaign_type": "SMS",
+    "budget_allocated": 65199.442938425454,
+    "client_count": 7797
+  },
+  {
+    "city": "Fes",
+    "sector": "Energy",
+    "bank": "BMCI",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 42460.37281243205,
+    "client_count": 9741
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Manufacturing",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 98279.57814005153,
+    "client_count": 1462
+  },
+  {
+    "city": "Fes",
+    "sector": "Energy",
+    "bank": "SGMB",
+    "campaign_type": "Radio",
+    "budget_allocated": 14251.043020038907,
+    "client_count": 5835
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Technology",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Print",
+    "budget_allocated": 41356.99768569707,
+    "client_count": 1048
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Energy",
+    "bank": "CIH",
+    "campaign_type": "Social Media",
+    "budget_allocated": 54648.80307960022,
+    "client_count": 3137
+  },
+  {
+    "city": "Fes",
+    "sector": "Agriculture",
+    "bank": "BMCI",
+    "campaign_type": "Online Display",
+    "budget_allocated": 74260.65640241701,
+    "client_count": 8491
+  },
+  {
+    "city": "Rabat",
+    "sector": "Tourism",
+    "bank": "CDM",
+    "campaign_type": "TV",
+    "budget_allocated": 50025.00492322902,
+    "client_count": 9980
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Healthcare",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Email",
+    "budget_allocated": 50602.57932593805,
+    "client_count": 1283
+  },
+  {
+    "city": "Meknes",
+    "sector": "Telecommunications",
+    "bank": "Attijariwafa",
+    "campaign_type": "Print",
+    "budget_allocated": 85917.53787580985,
+    "client_count": 8968
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Education",
+    "bank": "CFG Bank",
+    "campaign_type": "Social Media",
+    "budget_allocated": 88301.3329749341,
+    "client_count": 664
+  },
+  {
+    "city": "Rabat",
+    "sector": "Retail",
+    "bank": "CFG Bank",
+    "campaign_type": "SMS",
+    "budget_allocated": 8028.158689756145,
+    "client_count": 7968
+  },
+  {
+    "city": "Fes",
+    "sector": "Agriculture",
+    "bank": "BCP",
+    "campaign_type": "TV",
+    "budget_allocated": 57541.39503641963,
+    "client_count": 8587
+  },
+  {
+    "city": "Meknes",
+    "sector": "Tourism",
+    "bank": "Attijariwafa",
+    "campaign_type": "Phone",
+    "budget_allocated": 89202.63076799041,
+    "client_count": 8730
+  },
+  {
+    "city": "Tangier",
+    "sector": "Technology",
+    "bank": "BCP",
+    "campaign_type": "Radio",
+    "budget_allocated": 11118.223826447744,
+    "client_count": 6158
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Retail",
+    "bank": "CFG Bank",
+    "campaign_type": "Print",
+    "budget_allocated": 12605.839768106533,
+    "client_count": 5250
+  },
+  {
+    "city": "Agadir",
+    "sector": "Telecommunications",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Phone",
+    "budget_allocated": 50085.183349432074,
+    "client_count": 4006
+  },
+  {
+    "city": "Agadir",
+    "sector": "Healthcare",
+    "bank": "CIH",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 46017.649158079505,
+    "client_count": 6021
+  },
+  {
+    "city": "Meknes",
+    "sector": "Energy",
+    "bank": "SGMB",
+    "campaign_type": "Phone",
+    "budget_allocated": 74731.85255138302,
+    "client_count": 9330
+  },
+  {
+    "city": "Agadir",
+    "sector": "Healthcare",
+    "bank": "SGMB",
+    "campaign_type": "Online Display",
+    "budget_allocated": 65540.28901451509,
+    "client_count": 4289
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Telecommunications",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Online Display",
+    "budget_allocated": 73213.46558759687,
+    "client_count": 5315
+  },
+  {
+    "city": "Tangier",
+    "sector": "Healthcare",
+    "bank": "Attijariwafa",
+    "campaign_type": "Phone",
+    "budget_allocated": 14756.014870176617,
+    "client_count": 3277
+  },
+  {
+    "city": "Rabat",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "SMS",
+    "budget_allocated": 59817.43580816821,
+    "client_count": 6741
+  },
+  {
+    "city": "Fes",
+    "sector": "Retail",
+    "bank": "Attijariwafa",
+    "campaign_type": "SMS",
+    "budget_allocated": 77792.62820040011,
+    "client_count": 2562
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Finance",
+    "bank": "CFG Bank",
+    "campaign_type": "Radio",
+    "budget_allocated": 34352.45580700965,
+    "client_count": 959
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Agriculture",
+    "bank": "CDM",
+    "campaign_type": "Radio",
+    "budget_allocated": 44195.92584533806,
+    "client_count": 7426
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Manufacturing",
+    "bank": "Attijariwafa",
+    "campaign_type": "Social Media",
+    "budget_allocated": 91446.39477013699,
+    "client_count": 4502
+  },
+  {
+    "city": "Fes",
+    "sector": "Retail",
+    "bank": "SGMB",
+    "campaign_type": "Phone",
+    "budget_allocated": 89086.7009340417,
+    "client_count": 335
+  },
+  {
+    "city": "Rabat",
+    "sector": "Energy",
+    "bank": "SGMB",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 49490.28035002827,
+    "client_count": 9341
+  },
+  {
+    "city": "Fes",
+    "sector": "Education",
+    "bank": "CIH",
+    "campaign_type": "SMS",
+    "budget_allocated": 96461.08232879032,
+    "client_count": 2447
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Healthcare",
+    "bank": "SGMB",
+    "campaign_type": "Radio",
+    "budget_allocated": 44428.49565167011,
+    "client_count": 460
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Energy",
+    "bank": "CFG Bank",
+    "campaign_type": "Online Display",
+    "budget_allocated": 92558.51375210808,
+    "client_count": 8428
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Technology",
+    "bank": "BMCI",
+    "campaign_type": "Social Media",
+    "budget_allocated": 30561.001783900574,
+    "client_count": 1495
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Finance",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Email",
+    "budget_allocated": 88793.58916585319,
+    "client_count": 3007
+  },
+  {
+    "city": "Tangier",
+    "sector": "Healthcare",
+    "bank": "CDM",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 20166.568357775446,
+    "client_count": 6483
+  },
+  {
+    "city": "Rabat",
+    "sector": "Agriculture",
+    "bank": "Attijariwafa",
+    "campaign_type": "Social Media",
+    "budget_allocated": 53009.07260193969,
+    "client_count": 6240
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Energy",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Email",
+    "budget_allocated": 90216.2441186979,
+    "client_count": 5687
+  },
+  {
+    "city": "Oujda",
+    "sector": "Telecommunications",
+    "bank": "BMCE",
+    "campaign_type": "Email",
+    "budget_allocated": 20752.314917335883,
+    "client_count": 1810
+  },
+  {
+    "city": "Agadir",
+    "sector": "Education",
+    "bank": "CIH",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 4093.4051104341006,
+    "client_count": 7135
+  },
+  {
+    "city": "Rabat",
+    "sector": "Education",
+    "bank": "CFG Bank",
+    "campaign_type": "Print",
+    "budget_allocated": 28614.384978472728,
+    "client_count": 1528
+  },
+  {
+    "city": "Tangier",
+    "sector": "Telecommunications",
+    "bank": "SGMB",
+    "campaign_type": "Radio",
+    "budget_allocated": 61590.46274605549,
+    "client_count": 1667
+  },
+  {
+    "city": "Rabat",
+    "sector": "Manufacturing",
+    "bank": "CIH",
+    "campaign_type": "SMS",
+    "budget_allocated": 53474.8610749296,
+    "client_count": 7712
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Finance",
+    "bank": "Attijariwafa",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 25117.83375589869,
+    "client_count": 5469
+  },
+  {
+    "city": "Agadir",
+    "sector": "Healthcare",
+    "bank": "BMCI",
+    "campaign_type": "Social Media",
+    "budget_allocated": 15102.34119785229,
+    "client_count": 8479
+  },
+  {
+    "city": "Fes",
+    "sector": "Manufacturing",
+    "bank": "CIH",
+    "campaign_type": "Radio",
+    "budget_allocated": 18617.50253916234,
+    "client_count": 4440
+  },
+  {
+    "city": "Meknes",
+    "sector": "Agriculture",
+    "bank": "CDM",
+    "campaign_type": "Social Media",
+    "budget_allocated": 66755.58974903253,
+    "client_count": 1729
+  },
+  {
+    "city": "Fes",
+    "sector": "Energy",
+    "bank": "Attijariwafa",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 8931.757607870235,
+    "client_count": 410
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Education",
+    "bank": "SGMB",
+    "campaign_type": "TV",
+    "budget_allocated": 15412.770705907245,
+    "client_count": 7276
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Retail",
+    "bank": "BMCI",
+    "campaign_type": "Print",
+    "budget_allocated": 77611.04792230437,
+    "client_count": 9716
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Manufacturing",
+    "bank": "CFG Bank",
+    "campaign_type": "Radio",
+    "budget_allocated": 55156.85757732974,
+    "client_count": 7294
+  },
+  {
+    "city": "Oujda",
+    "sector": "Agriculture",
+    "bank": "CFG Bank",
+    "campaign_type": "Email",
+    "budget_allocated": 21054.67314745485,
+    "client_count": 1810
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Education",
+    "bank": "BCP",
+    "campaign_type": "Online Display",
+    "budget_allocated": 23333.842973081344,
+    "client_count": 893
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Energy",
+    "bank": "SGMB",
+    "campaign_type": "Social Media",
+    "budget_allocated": 24046.281064163304,
+    "client_count": 1885
+  },
+  {
+    "city": "Meknes",
+    "sector": "Technology",
+    "bank": "BMCI",
+    "campaign_type": "Email",
+    "budget_allocated": 95734.73924151526,
+    "client_count": 6209
+  },
+  {
+    "city": "Rabat",
+    "sector": "Agriculture",
+    "bank": "SGMB",
+    "campaign_type": "Print",
+    "budget_allocated": 31473.608473736516,
+    "client_count": 6334
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Education",
+    "bank": "SGMB",
+    "campaign_type": "Print",
+    "budget_allocated": 44859.744293827374,
+    "client_count": 853
+  },
+  {
+    "city": "Oujda",
+    "sector": "Retail",
+    "bank": "BMCE",
+    "campaign_type": "Social Media",
+    "budget_allocated": 79621.20881416871,
+    "client_count": 3256
+  },
+  {
+    "city": "Agadir",
+    "sector": "Manufacturing",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Social Media",
+    "budget_allocated": 67999.32844433036,
+    "client_count": 7356
+  },
+  {
+    "city": "Agadir",
+    "sector": "Telecommunications",
+    "bank": "SGMB",
+    "campaign_type": "Print",
+    "budget_allocated": 22706.180717264022,
+    "client_count": 7826
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Telecommunications",
+    "bank": "Attijariwafa",
+    "campaign_type": "Print",
+    "budget_allocated": 96966.64228191551,
+    "client_count": 8941
+  },
+  {
+    "city": "Oujda",
+    "sector": "Healthcare",
+    "bank": "CIH",
+    "campaign_type": "Social Media",
+    "budget_allocated": 17036.454691452556,
+    "client_count": 8049
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Agriculture",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 80703.89673876832,
+    "client_count": 3446
+  },
+  {
+    "city": "Agadir",
+    "sector": "Manufacturing",
+    "bank": "BCP",
+    "campaign_type": "Email",
+    "budget_allocated": 93817.01774305623,
+    "client_count": 6879
+  },
+  {
+    "city": "Fes",
+    "sector": "Retail",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 50128.18876025084,
+    "client_count": 5461
+  },
+  {
+    "city": "Agadir",
+    "sector": "Manufacturing",
+    "bank": "BMCE",
+    "campaign_type": "Social Media",
+    "budget_allocated": 99678.59477935339,
+    "client_count": 2084
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Education",
+    "bank": "CDM",
+    "campaign_type": "Print",
+    "budget_allocated": 75509.21051937818,
+    "client_count": 5746
+  },
+  {
+    "city": "Rabat",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "TV",
+    "budget_allocated": 78358.91482943007,
+    "client_count": 144
+  },
+  {
+    "city": "Meknes",
+    "sector": "Tourism",
+    "bank": "CIH",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 45425.45572456984,
+    "client_count": 7682
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Healthcare",
+    "bank": "CFG Bank",
+    "campaign_type": "Email",
+    "budget_allocated": 61528.064382803306,
+    "client_count": 1619
+  },
+  {
+    "city": "Tangier",
+    "sector": "Energy",
+    "bank": "CDM",
+    "campaign_type": "SMS",
+    "budget_allocated": 57010.348587979875,
+    "client_count": 7659
+  },
+  {
+    "city": "Oujda",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "Phone",
+    "budget_allocated": 79671.1922814538,
+    "client_count": 6518
+  },
+  {
+    "city": "Oujda",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "Radio",
+    "budget_allocated": 30942.805607196136,
+    "client_count": 7565
+  },
+  {
+    "city": "Fes",
+    "sector": "Telecommunications",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Email",
+    "budget_allocated": 78754.49963873398,
+    "client_count": 4530
+  },
+  {
+    "city": "Rabat",
+    "sector": "Tourism",
+    "bank": "BMCE",
+    "campaign_type": "Print",
+    "budget_allocated": 10171.445931596661,
+    "client_count": 9844
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Healthcare",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "SMS",
+    "budget_allocated": 84271.24806078522,
+    "client_count": 9419
+  },
+  {
+    "city": "Meknes",
+    "sector": "Tourism",
+    "bank": "SGMB",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 30847.47461465556,
+    "client_count": 1914
+  },
+  {
+    "city": "Rabat",
+    "sector": "Education",
+    "bank": "BMCI",
+    "campaign_type": "Radio",
+    "budget_allocated": 37282.222116797006,
+    "client_count": 7623
+  },
+  {
+    "city": "Oujda",
+    "sector": "Education",
+    "bank": "BMCI",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 58590.86798347263,
+    "client_count": 1634
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Energy",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Social Media",
+    "budget_allocated": 55390.918004738465,
+    "client_count": 6972
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Education",
+    "bank": "BMCE",
+    "campaign_type": "Online Display",
+    "budget_allocated": 10062.195944776617,
+    "client_count": 5035
+  },
+  {
+    "city": "Fes",
+    "sector": "Technology",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 60864.393587438884,
+    "client_count": 3944
+  },
+  {
+    "city": "Tangier",
+    "sector": "Technology",
+    "bank": "Attijariwafa",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 12331.432116761496,
+    "client_count": 3251
+  },
+  {
+    "city": "Oujda",
+    "sector": "Healthcare",
+    "bank": "Attijariwafa",
+    "campaign_type": "Print",
+    "budget_allocated": 70930.90583018905,
+    "client_count": 4914
+  },
+  {
+    "city": "Meknes",
+    "sector": "Manufacturing",
+    "bank": "CFG Bank",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 61840.83317585158,
+    "client_count": 4890
+  },
+  {
+    "city": "Agadir",
+    "sector": "Retail",
+    "bank": "CDM",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 22555.871694459194,
+    "client_count": 9239
+  },
+  {
+    "city": "Tangier",
+    "sector": "Technology",
+    "bank": "BMCI",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 60529.74469484787,
+    "client_count": 9730
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Finance",
+    "bank": "BMCE",
+    "campaign_type": "Radio",
+    "budget_allocated": 29279.76266626116,
+    "client_count": 883
+  },
+  {
+    "city": "Agadir",
+    "sector": "Manufacturing",
+    "bank": "Attijariwafa",
+    "campaign_type": "Phone",
+    "budget_allocated": 14967.13341868609,
+    "client_count": 8527
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Healthcare",
+    "bank": "BCP",
+    "campaign_type": "Phone",
+    "budget_allocated": 36735.73838254785,
+    "client_count": 8500
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Manufacturing",
+    "bank": "CDM",
+    "campaign_type": "Radio",
+    "budget_allocated": 10369.693968382298,
+    "client_count": 1962
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Telecommunications",
+    "bank": "CDM",
+    "campaign_type": "TV",
+    "budget_allocated": 66839.63252658772,
+    "client_count": 4689
+  },
+  {
+    "city": "Meknes",
+    "sector": "Education",
+    "bank": "BMCE",
+    "campaign_type": "Online Display",
+    "budget_allocated": 97111.9026337854,
+    "client_count": 9963
+  },
+  {
+    "city": "Agadir",
+    "sector": "Healthcare",
+    "bank": "BMCI",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 93208.14570412827,
+    "client_count": 7178
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Agriculture",
+    "bank": "BCP",
+    "campaign_type": "Email",
+    "budget_allocated": 93655.24844928535,
+    "client_count": 6847
+  },
+  {
+    "city": "Meknes",
+    "sector": "Finance",
+    "bank": "BCP",
+    "campaign_type": "Online Display",
+    "budget_allocated": 6791.008205253387,
+    "client_count": 9171
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Manufacturing",
+    "bank": "Credit du Maroc",
+    "campaign_type": "SMS",
+    "budget_allocated": 20933.81684145609,
+    "client_count": 2158
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Telecommunications",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Online Display",
+    "budget_allocated": 5430.751654696922,
+    "client_count": 4942
+  },
+  {
+    "city": "Tangier",
+    "sector": "Technology",
+    "bank": "BMCI",
+    "campaign_type": "TV",
+    "budget_allocated": 10731.240638696792,
+    "client_count": 9916
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Finance",
+    "bank": "BMCE",
+    "campaign_type": "Online Display",
+    "budget_allocated": 3023.190885408203,
+    "client_count": 8029
+  },
+  {
+    "city": "Tangier",
+    "sector": "Healthcare",
+    "bank": "BMCE",
+    "campaign_type": "Social Media",
+    "budget_allocated": 95035.89386324688,
+    "client_count": 7555
+  },
+  {
+    "city": "Tangier",
+    "sector": "Technology",
+    "bank": "BMCE",
+    "campaign_type": "Email",
+    "budget_allocated": 67588.49458618187,
+    "client_count": 2656
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Agriculture",
+    "bank": "Attijariwafa",
+    "campaign_type": "Radio",
+    "budget_allocated": 47896.22416156417,
+    "client_count": 3104
+  },
+  {
+    "city": "Fes",
+    "sector": "Agriculture",
+    "bank": "Attijariwafa",
+    "campaign_type": "Email",
+    "budget_allocated": 49567.914081123556,
+    "client_count": 5860
+  },
+  {
+    "city": "Agadir",
+    "sector": "Finance",
+    "bank": "BMCI",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 39568.22720448687,
+    "client_count": 4912
+  },
+  {
+    "city": "Fes",
+    "sector": "Energy",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Phone",
+    "budget_allocated": 6113.834639637341,
+    "client_count": 8028
+  },
+  {
+    "city": "Meknes",
+    "sector": "Agriculture",
+    "bank": "SGMB",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 18706.456017786768,
+    "client_count": 6195
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Education",
+    "bank": "Attijariwafa",
+    "campaign_type": "Email",
+    "budget_allocated": 13613.014965889282,
+    "client_count": 9803
+  },
+  {
+    "city": "Fes",
+    "sector": "Energy",
+    "bank": "CFG Bank",
+    "campaign_type": "Print",
+    "budget_allocated": 86646.05660249444,
+    "client_count": 4780
+  },
+  {
+    "city": "Meknes",
+    "sector": "Manufacturing",
+    "bank": "CDM",
+    "campaign_type": "Radio",
+    "budget_allocated": 28051.128898495343,
+    "client_count": 7243
+  },
+  {
+    "city": "Rabat",
+    "sector": "Finance",
+    "bank": "CDM",
+    "campaign_type": "Phone",
+    "budget_allocated": 24077.197072578416,
+    "client_count": 3403
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Tourism",
+    "bank": "CFG Bank",
+    "campaign_type": "Social Media",
+    "budget_allocated": 47578.39066172971,
+    "client_count": 3664
+  },
+  {
+    "city": "Agadir",
+    "sector": "Agriculture",
+    "bank": "CFG Bank",
+    "campaign_type": "TV",
+    "budget_allocated": 86770.52997672229,
+    "client_count": 6821
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Technology",
+    "bank": "CDM",
+    "campaign_type": "Online Display",
+    "budget_allocated": 29523.30766753924,
+    "client_count": 4658
+  },
+  {
+    "city": "Tangier",
+    "sector": "Education",
+    "bank": "BMCE",
+    "campaign_type": "Phone",
+    "budget_allocated": 49007.847937403305,
+    "client_count": 5076
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Tourism",
+    "bank": "CIH",
+    "campaign_type": "SMS",
+    "budget_allocated": 39879.1682644455,
+    "client_count": 4362
+  },
+  {
+    "city": "Oujda",
+    "sector": "Energy",
+    "bank": "CFG Bank",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 19582.442028730657,
+    "client_count": 7229
+  },
+  {
+    "city": "Meknes",
+    "sector": "Energy",
+    "bank": "BMCE",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 38256.46368888116,
+    "client_count": 2163
+  },
+  {
+    "city": "Tangier",
+    "sector": "Retail",
+    "bank": "Attijariwafa",
+    "campaign_type": "Phone",
+    "budget_allocated": 16606.74234434578,
+    "client_count": 9666
+  },
+  {
+    "city": "Fes",
+    "sector": "Retail",
+    "bank": "CIH",
+    "campaign_type": "Radio",
+    "budget_allocated": 13336.332057973195,
+    "client_count": 9929
+  },
+  {
+    "city": "Rabat",
+    "sector": "Agriculture",
+    "bank": "BCP",
+    "campaign_type": "Radio",
+    "budget_allocated": 95835.73192031663,
+    "client_count": 1909
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Telecommunications",
+    "bank": "BCP",
+    "campaign_type": "TV",
+    "budget_allocated": 73803.50274232704,
+    "client_count": 861
+  },
+  {
+    "city": "Agadir",
+    "sector": "Manufacturing",
+    "bank": "CDM",
+    "campaign_type": "Online Display",
+    "budget_allocated": 9908.623242350837,
+    "client_count": 1508
+  },
+  {
+    "city": "Fes",
+    "sector": "Tourism",
+    "bank": "BMCI",
+    "campaign_type": "TV",
+    "budget_allocated": 67026.91421597179,
+    "client_count": 6429
+  },
+  {
+    "city": "Tangier",
+    "sector": "Telecommunications",
+    "bank": "BMCI",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 33253.84304564104,
+    "client_count": 4384
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Tourism",
+    "bank": "CFG Bank",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 71851.63735384043,
+    "client_count": 3051
+  },
+  {
+    "city": "Oujda",
+    "sector": "Agriculture",
+    "bank": "SGMB",
+    "campaign_type": "Radio",
+    "budget_allocated": 79659.16100949956,
+    "client_count": 776
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Manufacturing",
+    "bank": "BMCI",
+    "campaign_type": "Phone",
+    "budget_allocated": 46462.762452251605,
+    "client_count": 5663
+  },
+  {
+    "city": "Rabat",
+    "sector": "Telecommunications",
+    "bank": "BMCI",
+    "campaign_type": "TV",
+    "budget_allocated": 7503.843217567339,
+    "client_count": 4820
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Tourism",
+    "bank": "BMCE",
+    "campaign_type": "Social Media",
+    "budget_allocated": 90907.23707611536,
+    "client_count": 6715
+  },
+  {
+    "city": "Tangier",
+    "sector": "Agriculture",
+    "bank": "BMCE",
+    "campaign_type": "Radio",
+    "budget_allocated": 62440.7756709844,
+    "client_count": 5451
+  },
+  {
+    "city": "Agadir",
+    "sector": "Finance",
+    "bank": "CFG Bank",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 55046.76115219672,
+    "client_count": 6996
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Finance",
+    "bank": "SGMB",
+    "campaign_type": "Social Media",
+    "budget_allocated": 3632.209408279652,
+    "client_count": 121
+  },
+  {
+    "city": "Fes",
+    "sector": "Agriculture",
+    "bank": "BMCI",
+    "campaign_type": "SMS",
+    "budget_allocated": 83744.11230328228,
+    "client_count": 3556
+  },
+  {
+    "city": "Tangier",
+    "sector": "Healthcare",
+    "bank": "BMCI",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 24651.291473813275,
+    "client_count": 4665
+  },
+  {
+    "city": "Fes",
+    "sector": "Retail",
+    "bank": "BMCE",
+    "campaign_type": "Email",
+    "budget_allocated": 18884.320904315693,
+    "client_count": 9192
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Finance",
+    "bank": "CDM",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 80754.02535566423,
+    "client_count": 2524
+  },
+  {
+    "city": "Tangier",
+    "sector": "Agriculture",
+    "bank": "SGMB",
+    "campaign_type": "SMS",
+    "budget_allocated": 3480.834129751337,
+    "client_count": 1641
+  },
+  {
+    "city": "Fes",
+    "sector": "Tourism",
+    "bank": "BMCE",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 10117.257811060583,
+    "client_count": 6378
+  },
+  {
+    "city": "Tangier",
+    "sector": "Education",
+    "bank": "CDM",
+    "campaign_type": "Radio",
+    "budget_allocated": 64840.154504915634,
+    "client_count": 1023
+  },
+  {
+    "city": "Casablanca",
+    "sector": "Manufacturing",
+    "bank": "BCP",
+    "campaign_type": "Social Media",
+    "budget_allocated": 52122.68538930803,
+    "client_count": 8000
+  },
+  {
+    "city": "Rabat",
+    "sector": "Education",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Online Display",
+    "budget_allocated": 36156.84616752627,
+    "client_count": 8936
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Retail",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Email",
+    "budget_allocated": 67425.35457129417,
+    "client_count": 1913
+  },
+  {
+    "city": "Agadir",
+    "sector": "Manufacturing",
+    "bank": "BMCE",
+    "campaign_type": "Email",
+    "budget_allocated": 37939.69994626862,
+    "client_count": 1921
+  },
+  {
+    "city": "Rabat",
+    "sector": "Technology",
+    "bank": "SGMB",
+    "campaign_type": "Social Media",
+    "budget_allocated": 30623.072221773087,
+    "client_count": 6010
+  },
+  {
+    "city": "Rabat",
+    "sector": "Technology",
+    "bank": "BMCI",
+    "campaign_type": "TV",
+    "budget_allocated": 77683.4504308756,
+    "client_count": 5403
+  },
+  {
+    "city": "Oujda",
+    "sector": "Telecommunications",
+    "bank": "CDM",
+    "campaign_type": "Online Display",
+    "budget_allocated": 59998.82696010634,
+    "client_count": 7754
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Tourism",
+    "bank": "BMCE",
+    "campaign_type": "Phone",
+    "budget_allocated": 70879.54262638601,
+    "client_count": 9333
+  },
+  {
+    "city": "Agadir",
+    "sector": "Healthcare",
+    "bank": "Attijariwafa",
+    "campaign_type": "Print",
+    "budget_allocated": 3085.345417577357,
+    "client_count": 6526
+  },
+  {
+    "city": "Meknes",
+    "sector": "Energy",
+    "bank": "BMCI",
+    "campaign_type": "Print",
+    "budget_allocated": 53223.13472032965,
+    "client_count": 8904
+  },
+  {
+    "city": "Meknes",
+    "sector": "Telecommunications",
+    "bank": "CDM",
+    "campaign_type": "Print",
+    "budget_allocated": 66733.86780441298,
+    "client_count": 7608
+  },
+  {
+    "city": "Oujda",
+    "sector": "Tourism",
+    "bank": "BCP",
+    "campaign_type": "TV",
+    "budget_allocated": 64533.15773351842,
+    "client_count": 7655
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Telecommunications",
+    "bank": "CDM",
+    "campaign_type": "Radio",
+    "budget_allocated": 64644.18246669512,
+    "client_count": 9627
+  },
+  {
+    "city": "Kenitra",
+    "sector": "Telecommunications",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Phone",
+    "budget_allocated": 9140.887860158187,
+    "client_count": 843
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Healthcare",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Online Display",
+    "budget_allocated": 5031.6750644688045,
+    "client_count": 1693
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Healthcare",
+    "bank": "BCP",
+    "campaign_type": "TV",
+    "budget_allocated": 86407.16727411332,
+    "client_count": 5942
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Healthcare",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Phone",
+    "budget_allocated": 18731.237390037728,
+    "client_count": 8259
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Manufacturing",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Email",
+    "budget_allocated": 19461.848700332277,
+    "client_count": 5470
+  },
+  {
+    "city": "Rabat",
+    "sector": "Energy",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Print",
+    "budget_allocated": 65186.395266932086,
+    "client_count": 6645
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Telecommunications",
+    "bank": "SGMB",
+    "campaign_type": "Print",
+    "budget_allocated": 88213.65919324169,
+    "client_count": 7020
+  },
+  {
+    "city": "Oujda",
+    "sector": "Energy",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Print",
+    "budget_allocated": 69175.70775266275,
+    "client_count": 1375
+  },
+  {
+    "city": "Oujda",
+    "sector": "Tourism",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Outdoor",
+    "budget_allocated": 65084.45230748893,
+    "client_count": 9073
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Finance",
+    "bank": "Credit du Maroc",
+    "campaign_type": "Phone",
+    "budget_allocated": 4014.2949608448557,
+    "client_count": 124
+  },
+  {
+    "city": "Tangier",
+    "sector": "Education",
+    "bank": "CFG Bank",
+    "campaign_type": "Phone",
+    "budget_allocated": 36176.15806291787,
+    "client_count": 5627
+  },
+  {
+    "city": "Tetouan",
+    "sector": "Healthcare",
+    "bank": "BMCE",
+    "campaign_type": "Email",
+    "budget_allocated": 97962.25231809333,
+    "client_count": 7949
+  },
+  {
+    "city": "Marrakech",
+    "sector": "Retail",
+    "bank": "BMCI",
+    "campaign_type": "SMS",
+    "budget_allocated": 96549.62023205723,
+    "client_count": 3426
+  },
+  {
+    "city": "Oujda",
+    "sector": "Tourism",
+    "bank": "Attijariwafa",
+    "campaign_type": "Online Display",
+    "budget_allocated": 64056.21615005433,
+    "client_count": 8366
+  },
+  {
+    "city": "Tangier",
+    "sector": "Telecommunications",
+    "bank": "BCP",
+    "campaign_type": "Online Display",
+    "budget_allocated": 20580.678274168422,
+    "client_count": 3960
+  },
+  {
+    "city": "Oujda",
+    "sector": "Tourism",
+    "bank": "CFG Bank",
+    "campaign_type": "Direct Mail",
+    "budget_allocated": 25554.46200305106,
+    "client_count": 6355
+  },
+  {
+    "city": "Rabat",
+    "sector": "Healthcare",
+    "bank": "Bank Al-Maghrib",
+    "campaign_type": "Phone",
+    "budget_allocated": 59020.13345984395,
+    "client_count": 4579
+  }
+]
